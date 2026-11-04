@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "SYNTHETIC_001",
+    "labeled_hpo": [
+      {"id": "HP:0001250", "label": "Seizure"},
+      {"id": "HP:0001263", "label": "Global developmental delay"}
+    ],
+    "excluded_labeled_hpo": [],
+    "n_observed": 2,
+    "n_excluded": 0
+  },
+  {
+    "case_id": "SYNTHETIC_002",
+    "labeled_hpo": [{"id": "HP:0001252", "label": "Hypotonia"}],
+    "excluded_labeled_hpo": [{"id": "HP:0000256", "label": "Macrocephaly"}],
+    "n_observed": 1,
+    "n_excluded": 1
+  }
+]

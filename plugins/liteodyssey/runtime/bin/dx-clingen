@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""
+dx-clingen: Look up ClinGen dosage sensitivity and gene-disease validity.
+
+Queries local ClinGen reference CSVs (no API key needed).
+Data source: https://search.clinicalgenome.org/kb/downloads
+
+Subcommands:
+  gene    Combined dosage + validity lookup for a single gene
+  batch   Batch lookup for multiple genes
+  stats   Dataset summary statistics
+
+Usage:
+  dx-clingen gene --name MECP2
+  dx-clingen batch --genes "MECP2,SCN8A,FKBP10"
+  dx-clingen stats
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.cli import write_output, write_error
+
+
+def cmd_gene(args):
+    """Combined dosage + validity lookup for a single gene."""
+    from src.api.clingen_client import ClinGenClient
+    client = ClinGenClient()
+    result = client.get_gene(args.name)
+    write_output(result)
+
+
+def cmd_batch(args):
+    """Batch lookup for multiple genes."""
+    from src.api.clingen_client import ClinGenClient
+    client = ClinGenClient()
+    gene_list = [g.strip() for g in args.genes.split(",") if g.strip()]
+    if not gene_list:
+        write_error("No genes provided")
+    results = client.get_batch(gene_list)
+    write_output(results)
+
+
+def cmd_stats(args):
+    """Dataset summary statistics."""
+    from src.api.clingen_client import ClinGenClient
+    client = ClinGenClient()
+    stats = client.get_stats()
+    write_output(stats)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Look up ClinGen dosage sensitivity and gene-disease validity"
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    # gene
+    g = sub.add_parser("gene", help="Combined dosage + validity for a gene")
+    g.add_argument("--name", "-n", required=True, help="Gene symbol (e.g., MECP2)")
+
+    # batch
+    b = sub.add_parser("batch", help="Batch lookup for multiple genes")
+    b.add_argument("--genes", "-g", required=True,
+                   help="Comma-separated gene symbols")
+
+    # stats
+    sub.add_parser("stats", help="Dataset summary statistics")
+
+    args = parser.parse_args()
+
+    dispatch = {
+        "gene": cmd_gene,
+        "batch": cmd_batch,
+        "stats": cmd_stats,
+    }
+
+    try:
+        dispatch[args.command](args)
+    except FileNotFoundError as e:
+        write_error(f"ClinGen data not found: {e}")
+    except Exception as e:
+        write_error(f"{args.command} failed: {e}")
+
+
+if __name__ == "__main__":
+    main()

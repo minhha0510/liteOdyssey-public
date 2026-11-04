@@ -1,0 +1,889 @@
+#!/usr/bin/env python3
+"""
+dx-omim: Query OMIM for gene-disease associations and phenotype search.
+Local-file backend — reads from OMIMs/ directory (no API calls, no rate limits).
+
+Data files (download from omim.org):
+  OMIMs/genemap2.txt   — gene-phenotype map with inheritance
+  OMIMs/morbidmap.txt  — disease-gene-location map
+  OMIMs/mimTitles.txt  — MIM entry titles and aliases
+  OMIMs/mim2gene.txt   — MIM-to-gene ID mapping
+
+Usage:
+  dx-omim gene --name "IKZF2"
+  dx-omim search --query "immunodeficiency hypothyroidism"
+  dx-omim disease-series --query "Joubert syndrome"
+
+Output: JSON with gene-disease associations, inheritance, MIM numbers.
+"""
+
+import argparse
+import json
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.cli import write_output, write_error
+
+OMIM_DIR = Path(os.environ.get("OMIM_DATA_DIR", PROJECT_ROOT / "OMIMs")).expanduser()
+
+# --- Shared tokenizer + stop words --------------------------------------------
+
+def _tokenize(text):
+    """Normalize text to a set of lowercase word tokens.
+
+    Splits on hyphens, commas, spaces, parentheses — making word ORDER
+    irrelevant. This resolves OMIM's comma-inversion naming convention:
+    "Albinism, oculocutaneous, type IA" → {albinism, oculocutaneous, type, ia}
+    matches "oculocutaneous albinism" → {oculocutaneous, albinism}.
+
+    Single-digit numbers (1-9) are preserved to help distinguish disease
+    subtypes (e.g., "Spastic paraplegia 4" vs "Spastic paraplegia 43").
+    Single letters are dropped (too noisy — "a", "b" appear as articles).
+    """
+    return set(
+        w for w in re.findall(r'[a-z0-9]+', text.lower())
+        if len(w) >= 2 or w.isdigit()  # keep single digits, drop single letters
+    )
+
+
+# Stop words: used for WEIGHTING (zero score contribution), not removal.
+# A query "Joubert syndrome" still matches entries containing "syndrome",
+# but only "joubert" contributes to the ranking score.
+_DISEASE_STOP_WORDS = frozenset([
+    'syndrome', 'with', 'type', 'and', 'autosomal', 'dominant',
+    'recessive', 'susceptibility', 'disorder', 'of', 'or', 'without',
+    'the', 'to', 'somatic', 'familial', 'disease', 'congenital',
+    'hereditary', 'infantile', 'neonatal', 'early', 'late', 'onset',
+])
+
+
+def _content_words(tokens):
+    """Return the subset of tokens that are NOT stop words."""
+    return tokens - _DISEASE_STOP_WORDS
+
+
+# --- Phenotype column parser ---------------------------------------------------
+
+_PHENO_MIM_RE = re.compile(r'(\d{6})\s*\((\d)\)')
+
+def _parse_phenotype_field(raw):
+    """Parse genemap2 Phenotypes column into structured entries.
+
+    Format per entry (semicolon-separated):
+        Phenotype name, MIM_NUMBER (mapping_key), Inheritance1, Inheritance2
+    Phenotype names may contain commas; the 6-digit MIM is the anchor.
+    """
+    if not raw or not raw.strip():
+        return []
+    entries = []
+    for chunk in raw.split(";"):
+        chunk = chunk.strip()
+        m = _PHENO_MIM_RE.search(chunk)
+        if not m:
+            continue
+        name = chunk[:m.start()].rstrip(", ")
+        after = chunk[m.end():].strip().lstrip(",").strip()
+        entries.append({
+            "phenotype": name,
+            "phenotype_mim": int(m.group(1)),
+            "mapping_key": int(m.group(2)),
+            "inheritance": after if after else None,
+        })
+    return entries
+
+
+# --- HPO data file resolution ----------------------------------------------------
+
+def _find_hpo_file(filename):
+    """Resolve an HPO file from the explicit data directory."""
+    env = os.environ.get("HPO_DATA_DIR")
+    if env:
+        p = Path(env) / filename
+        if p.exists():
+            return p
+    p = OMIM_DIR / filename
+    if p.exists():
+        return p
+    return None
+
+
+def _require_data(command, filenames, include_hpo=False):
+    """Fail visibly when a command's acquired reference data is incomplete."""
+    missing = [name for name in filenames if not (OMIM_DIR / name).is_file()]
+    if include_hpo:
+        missing.extend(
+            name
+            for name in ("phenotype.hpoa", "phenotype_mapping.json")
+            if _find_hpo_file(name) is None
+        )
+    if missing:
+        joined = ", ".join(sorted(set(missing)))
+        write_error(
+            f"{command} requires acquired reference data: {joined}. "
+            "Run runtime/scripts/fetch_reference_data.sh or set OMIM_DATA_DIR."
+        )
+
+
+# --- Lazy-loaded indexes -------------------------------------------------------
+
+_genemap = None
+_gene_index = None        # symbol.upper() -> [genemap row, ...]
+_pheno_mim_to_gene = None # str(phenotype_mim) -> [{gene, gene_mim, location, ...}, ...]
+_mim_titles = None        # str(mim) -> {prefix, preferred, alt, included}
+_morbidmap = None         # list of dicts
+_morbidmap_token_index = None  # list of (entry_dict, token_set, content_set)
+_mim2gene = None          # str(mim) -> {type, entrez, symbol, ensembl}
+
+# HPO phenotype search indexes
+_hpo_label_words = None   # word -> set of hpo_ids
+_hpo_to_omims = None      # hpo_id -> set of int(mim_numbers)
+_hpo_omim_names = None    # int(mim) -> disease_name (from phenotype.hpoa)
+_hpo_ic = None            # hpo_id -> float (information content)
+_hpo_warnings = []        # warnings from HPO loading
+
+
+def _load_genemap():
+    global _genemap, _gene_index, _pheno_mim_to_gene
+    if _genemap is not None:
+        return
+
+    _genemap = []
+    _gene_index = {}
+    _pheno_mim_to_gene = {}
+
+    path = OMIM_DIR / "genemap2.txt"
+    if not path.exists():
+        write_error(f"genemap2.txt not found at {path}")
+
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            cols = line.rstrip("\n").split("\t")
+            if len(cols) < 13:
+                continue
+
+            phenotypes = _parse_phenotype_field(cols[12])
+            row = {
+                "cyto_location": cols[3],
+                "computed_cyto": cols[4],
+                "mim_number": int(cols[5]) if cols[5].isdigit() else None,
+                "gene_symbols": cols[6],
+                "gene_name": cols[7],
+                "approved_symbol": cols[8],
+                "entrez_id": cols[9],
+                "ensembl_id": cols[10],
+                "phenotypes": phenotypes,
+            }
+            _genemap.append(row)
+
+            # Index by every known symbol (case-insensitive)
+            symbols = set()
+            if row["approved_symbol"]:
+                symbols.add(row["approved_symbol"].upper())
+            for s in row["gene_symbols"].split(","):
+                s = s.strip().upper()
+                if s:
+                    symbols.add(s)
+            for s in symbols:
+                _gene_index.setdefault(s, []).append(row)
+
+            # Index phenotypes by phenotype MIM
+            gene_label = row["approved_symbol"] or row["gene_symbols"].split(",")[0].strip()
+            for p in phenotypes:
+                pmim = str(p["phenotype_mim"])
+                _pheno_mim_to_gene.setdefault(pmim, []).append({
+                    "gene": gene_label,
+                    "gene_mim": row["mim_number"],
+                    "gene_name": row["gene_name"],
+                    "location": row["computed_cyto"] or row["cyto_location"],
+                    **p,
+                })
+
+
+def _load_mim_titles():
+    global _mim_titles
+    if _mim_titles is not None:
+        return
+    _mim_titles = {}
+    path = OMIM_DIR / "mimTitles.txt"
+    if not path.exists():
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            cols = line.rstrip("\n").split("\t")
+            if len(cols) < 3:
+                continue
+            mim = cols[1].strip()
+            _mim_titles[mim] = {
+                "prefix": cols[0].strip(),
+                "preferred": cols[2].strip() if len(cols) > 2 else "",
+                "alt": cols[3].strip() if len(cols) > 3 else "",
+                "included": cols[4].strip() if len(cols) > 4 else "",
+            }
+
+
+def _load_morbidmap():
+    global _morbidmap, _morbidmap_token_index
+    if _morbidmap is not None:
+        return
+    _morbidmap = []
+    _morbidmap_token_index = []
+    path = OMIM_DIR / "morbidmap.txt"
+    if not path.exists():
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            cols = line.rstrip("\n").split("\t")
+            if len(cols) < 4:
+                continue
+            pheno = cols[0].strip()
+            m = _PHENO_MIM_RE.search(pheno)
+            entry = {
+                "phenotype": pheno[:m.start()].rstrip(", ") if m else pheno,
+                "phenotype_mim": int(m.group(1)) if m else None,
+                "mapping_key": int(m.group(2)) if m else None,
+                "gene_symbols": cols[1].strip(),
+                "gene_mim": int(cols[2]) if cols[2].strip().isdigit() else None,
+                "location": cols[3].strip(),
+            }
+            _morbidmap.append(entry)
+            # Pre-compute token sets for word-bag matching
+            tokens = _tokenize(entry["phenotype"])
+            _morbidmap_token_index.append((entry, tokens, _content_words(tokens)))
+
+
+def _load_mim2gene():
+    global _mim2gene
+    if _mim2gene is not None:
+        return
+    _mim2gene = {}
+    path = OMIM_DIR / "mim2gene.txt"
+    if not path.exists():
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            cols = line.rstrip("\n").split("\t")
+            if len(cols) < 2:
+                continue
+            _mim2gene[cols[0].strip()] = {
+                "type": cols[1].strip(),
+                "entrez": cols[2].strip() if len(cols) > 2 else "",
+                "symbol": cols[3].strip() if len(cols) > 3 else "",
+                "ensembl": cols[4].strip() if len(cols) > 4 else "",
+            }
+
+
+def _load_hpo_search():
+    """Load HPO labels + phenotype.hpoa to build phenotype keyword search index.
+
+    Builds indexes:
+      _hpo_label_words: word -> set(hpo_ids)  — inverted HPO label index
+      _hpo_to_omims:    hpo_id -> set(int mim) — HPO term to OMIM diseases
+      _hpo_omim_names:  int(mim) -> disease_name
+      _hpo_ic:          hpo_id -> float (information content)
+    """
+    global _hpo_label_words, _hpo_to_omims, _hpo_omim_names, _hpo_ic, _hpo_warnings
+    if _hpo_label_words is not None:
+        return
+
+    _hpo_label_words = {}
+    _hpo_to_omims = {}
+    _hpo_omim_names = {}
+    _hpo_ic = {}
+    _hpo_warnings = []
+
+    # --- Step 1: Load HPO labels (phenotype_mapping.json) ---
+    label_path = _find_hpo_file("phenotype_mapping.json")
+    if label_path is None:
+        _hpo_warnings.append(
+            "phenotype_mapping.json not found. HPO phenotype search DISABLED. "
+            "Title/morbidmap search still available."
+        )
+        print(f"WARNING: {_hpo_warnings[-1]}", file=sys.stderr)
+        return
+
+    with open(label_path, encoding="utf-8") as f:
+        hpo_labels = json.load(f)
+
+    # Build inverted word index: lowercase word -> set of HPO IDs
+    _SKIP_WORDS = frozenset([
+        "of", "the", "and", "or", "in", "to", "a", "an", "with", "by",
+        "all", "abnormality", "abnormal", "morphology", "increased",
+        "decreased", "mode", "inheritance",
+    ])
+    for hpo_id, label in hpo_labels.items():
+        if not label or hpo_id in ("HP:0000001", "HP:0000005"):
+            continue  # skip root and inheritance
+        words = re.findall(r'[a-z0-9]+', label.lower())
+        for w in words:
+            if len(w) < 3 or w in _SKIP_WORDS:
+                continue
+            _hpo_label_words.setdefault(w, set()).add(hpo_id)
+
+    # --- Step 2: Load phenotype.hpoa -> HPO-to-OMIM index ---
+    hpoa_path = _find_hpo_file("phenotype.hpoa")
+    if hpoa_path is None:
+        _hpo_label_words = {}  # disable if no annotation data
+        _hpo_warnings.append(
+            "phenotype.hpoa not found. HPO annotation search DISABLED."
+        )
+        print(f"WARNING: {_hpo_warnings[-1]}", file=sys.stderr)
+        return
+
+    with open(hpoa_path, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or line.startswith("database_id"):
+                continue
+            cols = line.rstrip("\n").split("\t")
+            if len(cols) < 4:
+                continue
+            db_id = cols[0]        # e.g. "OMIM:619340"
+            disease_name = cols[1]
+            qualifier = cols[2]    # "NOT" for negated annotations
+            hpo_id = cols[3]       # e.g. "HP:0011097"
+
+            if not db_id.startswith("OMIM:") or qualifier == "NOT":
+                continue
+
+            mim = int(db_id.split(":")[1])
+            _hpo_to_omims.setdefault(hpo_id, set()).add(mim)
+            if mim not in _hpo_omim_names:
+                _hpo_omim_names[mim] = disease_name
+
+    # --- Step 3: Compute HPO Information Content ---
+    total_diseases = len(set().union(*_hpo_to_omims.values())) if _hpo_to_omims else 1
+    for hpo_id, mims in _hpo_to_omims.items():
+        n = len(mims)
+        _hpo_ic[hpo_id] = math.log2(total_diseases / n) if n > 0 else 0.0
+
+
+def _hpo_ic_search(query_tokens, limit):
+    """Search OMIM diseases by IC-weighted HPO phenotype matching.
+
+    For each query word, finds matching HPO terms. For each HPO term,
+    adds its IC (information content = log2(total/annotated)) to every
+    disease annotated with that term. Rare/specific HPO terms contribute
+    much more than common ones.
+
+    Returns list of (mim, ic_score, matched_words) sorted by ic_score desc.
+    """
+    _load_hpo_search()
+    if not _hpo_label_words or not _hpo_to_omims:
+        return []
+
+    disease_scores = {}   # mim -> total IC score
+    disease_words = {}    # mim -> set of matched query words
+
+    for word in query_tokens:
+        matching_hpos = _hpo_label_words.get(word, set())
+        for hpo_id in matching_hpos:
+            ic = _hpo_ic.get(hpo_id, 0.0)
+            for mim in _hpo_to_omims.get(hpo_id, set()):
+                disease_scores[mim] = disease_scores.get(mim, 0.0) + ic
+                disease_words.setdefault(mim, set()).add(word)
+
+    # Filter: require at least 1 matched word; for 3+ word queries, at least 2
+    min_words = min(2, len(query_tokens)) if len(query_tokens) >= 3 else 1
+    ranked = [
+        (mim, disease_scores[mim], disease_words[mim])
+        for mim in disease_scores
+        if len(disease_words[mim]) >= min_words
+    ]
+    ranked.sort(key=lambda x: x[1], reverse=True)
+
+    return ranked[:limit]
+
+
+# --- Commands (same interface + output format as API version) ------------------
+
+def cmd_gene(args):
+    """Look up diseases associated with a gene."""
+    _require_data("dx-omim gene", ["genemap2.txt"])
+    _load_genemap()
+
+    name_upper = args.name.upper()
+    rows = _gene_index.get(name_upper, [])
+
+    gene_info = None
+    diseases = []
+
+    for row in rows:
+        # Prefer the row where the approved symbol matches exactly
+        if row["approved_symbol"] and row["approved_symbol"].upper() == name_upper:
+            gene_info = {
+                "mim_number": row["mim_number"],
+                "symbol": row["approved_symbol"],
+                "name": row["gene_name"],
+                "location": row["computed_cyto"] or row["cyto_location"],
+            }
+            diseases = [
+                {
+                    "phenotype": p["phenotype"],
+                    "phenotype_mim": p["phenotype_mim"],
+                    "inheritance": p["inheritance"],
+                    "mapping_key": p["mapping_key"],
+                }
+                for p in row["phenotypes"]
+            ]
+            break
+
+    # Fallback: take first row where this symbol appears in gene_symbols
+    if gene_info is None and rows:
+        row = rows[0]
+        gene_info = {
+            "mim_number": row["mim_number"],
+            "symbol": row["approved_symbol"] or args.name,
+            "name": row["gene_name"],
+            "location": row["computed_cyto"] or row["cyto_location"],
+        }
+        diseases = [
+            {
+                "phenotype": p["phenotype"],
+                "phenotype_mim": p["phenotype_mim"],
+                "inheritance": p["inheritance"],
+                "mapping_key": p["mapping_key"],
+            }
+            for p in row["phenotypes"]
+        ]
+
+    write_output({
+        "gene": args.name,
+        "gene_info": gene_info,
+        "diseases": diseases,
+        "found": len(diseases) > 0,
+    })
+
+
+def _resolve_mim_to_result(mim_str):
+    """Resolve a MIM number to a search result dict with gene/phenotype info."""
+    _load_mim_titles()
+    _load_genemap()
+
+    info = _mim_titles.get(mim_str, {})
+    gene_symbol = None
+    gene_symbols_str = None
+    phenotypes = []
+
+    entries = _pheno_mim_to_gene.get(mim_str, [])
+    if entries:
+        gene_symbol = entries[0]["gene"]
+        gene_symbols_str = gene_symbol
+        phenotypes = [
+            {"phenotype": e["phenotype"], "inheritance": e["inheritance"]}
+            for e in entries
+        ]
+    else:
+        _load_mim2gene()
+        mg = _mim2gene.get(mim_str)
+        if mg and mg["symbol"]:
+            gene_symbol = mg["symbol"]
+            gene_symbols_str = mg["symbol"]
+
+    title = info.get("preferred", "")
+    alt = info.get("alt", "")
+
+    return {
+        "mim_number": int(mim_str),
+        "title": title,
+        "alt_titles": alt or None,
+        "gene_symbol": gene_symbol,
+        "gene_symbols": gene_symbols_str,
+        "phenotypes": phenotypes,
+    }
+
+
+def cmd_search(args):
+    """Search OMIM by phenotype keywords.
+
+    Three-source scored merge:
+      1. Title match (mimTitles) — word-bag overlap with IDF weighting
+      2. Morbidmap match — word-bag overlap on disease phenotype names
+      3. HPO phenotype match (phenotype.hpoa) — IC-weighted clinical features
+    Results are scored across all sources and merged by total score.
+    """
+    _require_data(
+        "dx-omim search",
+        ["genemap2.txt", "morbidmap.txt", "mim2gene.txt", "mimTitles.txt"],
+        include_hpo=True,
+    )
+    _load_mim_titles()
+    _load_genemap()
+    _load_morbidmap()
+
+    query_tokens = _tokenize(args.query)
+    query_content = _content_words(query_tokens)
+    limit = args.limit
+
+    if not query_content:
+        # All words are stop words — return empty with diagnostic
+        write_output({
+            "query": args.query,
+            "total": 0,
+            "search_method": "none",
+            "search_diagnostics": {
+                "sources_available": [],
+                "warnings": ["All query words are common stop words. Use more specific terms."],
+            },
+            "results": [],
+        })
+        return
+
+    # Accumulate scores per MIM across all sources
+    mim_scores = {}       # mim_str -> float
+    mim_sources = {}      # mim_str -> set of source names
+    mim_words = {}        # mim_str -> set of matched content words
+    diagnostics = {
+        "sources_available": ["titles", "morbidmap"],
+        "sources_unavailable": [],
+        "warnings": list(_hpo_warnings),
+        "title_hits": 0,
+        "morbidmap_hits": 0,
+        "hpo_hits": 0,
+    }
+
+    # --- Source 1: Title search (word-bag overlap) ---
+    for mim, info in _mim_titles.items():
+        if info["prefix"] == "Caret":
+            continue
+        combined = f"{info['preferred']} {info['alt']}"
+        entry_tokens = _tokenize(combined)
+        entry_content = _content_words(entry_tokens)
+
+        overlap = query_content & entry_content
+        if not overlap:
+            continue
+
+        coverage = len(overlap) / len(query_content)
+        # Bonus for phenotype MIMs (# or %) over gene MIMs (*)
+        prefix_bonus = 1.5 if info["prefix"] in ("Number Sign", "Percent", "NULL") else 0.0
+        score = (coverage * 3.0) + prefix_bonus
+
+        mim_scores[mim] = mim_scores.get(mim, 0.0) + score
+        mim_sources.setdefault(mim, set()).add("titles")
+        mim_words.setdefault(mim, set()).update(overlap)
+        diagnostics["title_hits"] += 1
+
+    # --- Source 2: Morbidmap search (word-bag overlap) ---
+    for entry, tokens, content in _morbidmap_token_index:
+        overlap = query_content & content
+        if not overlap:
+            continue
+
+        coverage = len(overlap) / len(query_content)
+        score = coverage * 2.0
+
+        pmim = str(entry["phenotype_mim"]) if entry["phenotype_mim"] else None
+        if pmim:
+            mim_scores[pmim] = mim_scores.get(pmim, 0.0) + score
+            mim_sources.setdefault(pmim, set()).add("morbidmap")
+            mim_words.setdefault(pmim, set()).update(overlap)
+            diagnostics["morbidmap_hits"] += 1
+
+    # --- Source 3: HPO IC-weighted search ---
+    hpo_query_words = [w for w in re.findall(r'[a-z0-9]+', args.query.lower()) if len(w) >= 3]
+    hpo_hits = _hpo_ic_search(hpo_query_words, limit * 3)
+
+    if hpo_hits:
+        diagnostics["sources_available"].append("hpo_annotations")
+        # Fixed IC scaling (principled, not per-query normalization).
+        # IC range: 1.0 (most common HPO) to 13.1 (rarest HPO).
+        # Scale factor 0.2 maps: rare match (IC=10) → 2.0, common (IC=2) → 0.4
+        # This puts HPO scores in the same 0-5 range as title (3.0) + morbidmap (2.0).
+        # Derived from: target_range / median_IC_sum ≈ 3.0 / 13 ≈ 0.23, rounded to 0.2.
+        _HPO_SCALE = 0.2
+        for mim_int, ic_score, matched_words in hpo_hits:
+            mim_str = str(mim_int)
+            scaled = ic_score * _HPO_SCALE
+            mim_scores[mim_str] = mim_scores.get(mim_str, 0.0) + scaled
+            mim_sources.setdefault(mim_str, set()).add("hpo")
+            mim_words.setdefault(mim_str, set()).update(matched_words)
+            diagnostics["hpo_hits"] += 1
+    else:
+        diagnostics["sources_unavailable"].append("hpo_annotations")
+
+    # --- Minimum match filter ---
+    min_content = 2 if len(query_content) >= 3 else 1
+    filtered = {
+        mim: score for mim, score in mim_scores.items()
+        if len(mim_words.get(mim, set()) & query_content) >= min_content
+    }
+
+    # --- Rank and build results ---
+    ranked_mims = sorted(filtered, key=lambda m: filtered[m], reverse=True)[:limit]
+
+    results = []
+    for mim_str in ranked_mims:
+        result = _resolve_mim_to_result(mim_str)
+        if not result["title"] and int(mim_str) in _hpo_omim_names:
+            result["title"] = _hpo_omim_names[int(mim_str)]
+        result["match_score"] = round(filtered[mim_str], 2)
+        result["match_sources"] = sorted(mim_sources.get(mim_str, set()))
+        matched = mim_words.get(mim_str, set())
+        # Include HPO-matched words in output
+        result["hpo_match_score"] = round(filtered[mim_str], 2)
+        result["hpo_matched_words"] = sorted(matched)
+        results.append(result)
+
+    # Determine search method string
+    sources_used = set()
+    for r in results:
+        sources_used.update(r.get("match_sources", []))
+    search_method = "+".join(sorted(sources_used)) if sources_used else "none"
+
+    write_output({
+        "query": args.query,
+        "total": len(results),
+        "search_method": search_method,
+        "search_diagnostics": diagnostics,
+        "results": results,
+    })
+
+
+# --- Disease-series: Word-bag family enumeration --------------------------------
+
+def _resolve_gene_from_entry(entry):
+    """Resolve a morbidmap entry to a gene label + inheritance."""
+    gene_syms = entry["gene_symbols"]
+    first_sym = gene_syms.split(",")[0].strip()
+    gene_label = first_sym
+
+    inheritance = None
+    pmim = str(entry["phenotype_mim"]) if entry["phenotype_mim"] else None
+    if pmim and pmim in _pheno_mim_to_gene:
+        for ge in _pheno_mim_to_gene[pmim]:
+            if ge["gene"].upper() == first_sym.upper() or first_sym.upper() in ge.get("gene", "").upper():
+                gene_label = ge["gene"]
+                inheritance = ge["inheritance"]
+                break
+        if inheritance is None and _pheno_mim_to_gene[pmim]:
+            ge = _pheno_mim_to_gene[pmim][0]
+            gene_label = ge["gene"]
+            inheritance = ge["inheritance"]
+
+    return gene_label, inheritance
+
+
+def _morbidmap_wordbag_search(query_content, query_tokens, limit):
+    """Search morbidmap using word-bag overlap scoring.
+
+    Returns list of result dicts, deduplicated by (gene, disease_mim).
+    Handles OMIM comma-inversion by comparing word SETS, not substrings.
+    """
+    seen = set()
+    results = []
+    scored = []
+
+    n_content = len(query_content)
+    if n_content == 0:
+        return results
+
+    for entry, tokens, content in _morbidmap_token_index:
+        overlap = query_content & content
+        if not overlap:
+            continue
+
+        ratio = len(overlap) / n_content
+        # Threshold: for 1-2 content words, require all; for 3+, allow one miss
+        if n_content <= 2 and ratio < 1.0:
+            continue
+        if n_content >= 3 and ratio < (n_content - 1) / n_content:
+            continue
+
+        # Tiebreaker: stop words that also match
+        stop_overlap = len((query_tokens - query_content) & tokens)
+        score = ratio + 0.01 * stop_overlap
+
+        scored.append((score, entry))
+
+    # Sort by score descending, then phenotype name length ascending (shorter = canonical)
+    scored.sort(key=lambda x: (-x[0], len(x[1]["phenotype"])))
+
+    for score, entry in scored:
+        gene_label, inheritance = _resolve_gene_from_entry(entry)
+
+        dedup_key = (gene_label, entry["phenotype_mim"])
+        if gene_label and dedup_key not in seen:
+            seen.add(dedup_key)
+            results.append({
+                "gene": gene_label,
+                "disease_mim": entry["phenotype_mim"],
+                "disease_name": entry["phenotype"],
+                "inheritance": inheritance or "",
+            })
+
+        if len(results) >= limit:
+            break
+
+    return results
+
+
+def cmd_disease_series(args):
+    """Enumerate all genes in a disease family (phenotypic series).
+
+    Uses word-bag matching to handle OMIM's comma-inverted naming:
+    "oculocutaneous albinism" matches "Albinism, oculocutaneous, type IA".
+    Falls back to progressive word relaxation, then mimTitles.
+    """
+    _require_data(
+        "dx-omim disease-series",
+        ["genemap2.txt", "morbidmap.txt", "mim2gene.txt", "mimTitles.txt"],
+    )
+    _load_morbidmap()
+    _load_genemap()
+    _load_mim_titles()
+
+    query_tokens = _tokenize(args.query)
+    query_content = _content_words(query_tokens)
+    limit = args.limit
+    match_method = "wordbag_full"
+
+    if not query_content:
+        write_output({
+            "query": args.query,
+            "total_genes": 0,
+            "truncated": False,
+            "match_method": "none",
+            "genes": [],
+            "note": "All query words are common stop words. Use more specific disease family terms.",
+        })
+        return
+
+    # --- Pass 1: Full word-bag match on morbidmap ---
+    series_genes = _morbidmap_wordbag_search(query_content, query_tokens, limit)
+    matched_query = args.query
+
+    # --- Pass 2: Progressive relaxation (try all single-word drops) ---
+    if not series_genes and len(query_content) >= 2:
+        best_results = []
+        best_drop = None
+        for drop_word in query_content:
+            reduced = query_content - {drop_word}
+            results = _morbidmap_wordbag_search(reduced, query_tokens, limit)
+            if len(results) > len(best_results):
+                best_results = results
+                best_drop = drop_word
+        if best_results:
+            series_genes = best_results
+            matched_query = " ".join(sorted(query_content - {best_drop}))
+            match_method = "wordbag_relaxed"
+
+    # --- Pass 3: Two-word core (if still empty and query has 4+ content words) ---
+    if not series_genes and len(query_content) >= 4:
+        content_list = sorted(query_content)
+        best_results = []
+        best_pair = None
+        for i in range(len(content_list)):
+            for j in range(i + 1, len(content_list)):
+                pair = {content_list[i], content_list[j]}
+                results = _morbidmap_wordbag_search(pair, query_tokens, limit)
+                if len(results) > len(best_results):
+                    best_results = results
+                    best_pair = pair
+        if best_results:
+            series_genes = best_results
+            matched_query = " ".join(sorted(best_pair))
+            match_method = "wordbag_pair"
+
+    # --- Pass 4: Fallback to mimTitles word-bag match ---
+    if not series_genes and _mim_titles:
+        seen = set()
+        _load_mim2gene()
+        for mim, info in _mim_titles.items():
+            if info["prefix"] == "Caret":
+                continue
+            title_tokens = _tokenize(f"{info['preferred']} {info['alt']}")
+            title_content = _content_words(title_tokens)
+            overlap = query_content & title_content
+            if len(overlap) < len(query_content):
+                continue
+
+            entries = _pheno_mim_to_gene.get(mim, [])
+            if entries:
+                for e in entries:
+                    dedup_key = (e["gene"], int(mim))
+                    if dedup_key not in seen:
+                        seen.add(dedup_key)
+                        series_genes.append({
+                            "gene": e["gene"],
+                            "disease_mim": int(mim),
+                            "disease_name": e["phenotype"],
+                            "inheritance": e.get("inheritance", ""),
+                        })
+            else:
+                mg = _mim2gene.get(mim)
+                if mg and mg["symbol"]:
+                    dedup_key = (mg["symbol"], int(mim))
+                    if dedup_key not in seen:
+                        seen.add(dedup_key)
+                        title = info["preferred"]
+                        series_genes.append({
+                            "gene": mg["symbol"],
+                            "disease_mim": int(mim),
+                            "disease_name": title,
+                            "inheritance": "",
+                        })
+
+            if len(series_genes) >= limit:
+                break
+
+        if series_genes:
+            match_method = "title_fallback"
+
+    truncated = len(series_genes) >= limit
+    out = {
+        "query": args.query,
+        "total_genes": len(series_genes),
+        "truncated": truncated,
+        "match_method": match_method,
+        "genes": series_genes,
+    }
+    if matched_query.lower() != args.query.lower():
+        out["matched_query"] = matched_query
+    write_output(out)
+
+
+# --- CLI -----------------------------------------------------------------------
+
+def main():
+    parser = argparse.ArgumentParser(description="Query OMIM for gene-disease associations (local files)")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    g = sub.add_parser("gene", help="Get diseases for a gene")
+    g.add_argument("--name", "-n", required=True, help="Gene symbol (e.g., IKZF2)")
+
+    s = sub.add_parser("search", help="Search OMIM by keywords")
+    s.add_argument("--query", "-q", required=True, help="Search query")
+    s.add_argument("--limit", type=int, default=10, help="Max results")
+
+    ds = sub.add_parser("disease-series", help="Enumerate all genes in a disease family")
+    ds.add_argument("--query", "-q", required=True, help="Disease family name")
+    ds.add_argument("--limit", type=int, default=100, help="Max genes to return")
+
+    args = parser.parse_args()
+    dispatch = {
+        "gene": cmd_gene,
+        "search": cmd_search,
+        "disease-series": cmd_disease_series,
+    }
+
+    try:
+        dispatch[args.command](args)
+    except Exception as e:
+        write_error(f"{args.command} failed: {e}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PLUGIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+action="${1:-doctor}"
+case "$action" in
+  -h|--help) echo "Usage: bash scripts/liteodyssey [doctor | tool COMMAND ... | setup-omim]"; exit 0 ;;
+  doctor|setup-omim) ;;
+  tool)
+    shift
+    case "${1:-}" in
+      dx-monarch|dx-omim|dx-clingen|dx-gene-evidence|dx-pubmed) tool_name="$1"; shift ;;
+      *) echo "Choose one of the five dx-* evidence tools." >&2; exit 2 ;;
+    esac
+    ;;
+  *) echo "Usage: bash scripts/liteodyssey [doctor | tool COMMAND ... | setup-omim]" >&2; exit 2 ;;
+esac
+PYTHON_BIN="$(bash "$PLUGIN_DIR/scripts/setup.sh")"
+export PYTHONDONTWRITEBYTECODE=1
+export OMIM_DATA_DIR="${OMIM_DATA_DIR:-${LITEODYSSEY_INSTALL_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/liteodyssey}/reference-data}"
+
+case "$action" in
+  doctor)
+    "$PYTHON_BIN" "$PLUGIN_DIR/runtime/scripts/verify_release.py" >/dev/null
+    "$PYTHON_BIN" "$PLUGIN_DIR/runtime/bin/dx-clingen" gene --name MECP2 >/dev/null
+    echo "liteOdyssey is ready: policy and five tools installed; offline ClinGen check passed."
+    if [[ ! -f "$OMIM_DATA_DIR/genemap2.txt" ]]; then
+      echo "OMIM data are not configured. See docs/DATA_SOURCES.md when you need OMIM lookups."
+    fi
+    ;;
+  tool)
+    exec "$PYTHON_BIN" "$PLUGIN_DIR/runtime/bin/$tool_name" "$@"
+    ;;
+  setup-omim)
+    export PATH="$(dirname "$PYTHON_BIN"):$PATH"
+    exec bash "$PLUGIN_DIR/runtime/build.sh" --data-dir "$OMIM_DATA_DIR"
+    ;;
+esac

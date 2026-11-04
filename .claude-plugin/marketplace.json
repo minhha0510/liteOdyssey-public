@@ -1,0 +1,13 @@
+{
+  "name": "liteodyssey",
+  "description": "Rare-disease reasoning policy and phenotype evidence tools.",
+  "owner": {"name": "Minh-Ha Nguyen"},
+  "plugins": [
+    {
+      "name": "liteodyssey",
+      "source": "./plugins/liteodyssey",
+      "description": "Rare-disease reasoning policy and phenotype evidence tools.",
+      "version": "0.1.0"
+    }
+  ]
+}

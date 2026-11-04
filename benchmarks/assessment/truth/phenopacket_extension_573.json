@@ -1,0 +1,2294 @@
+[
+  {
+    "case_id": "PE_001",
+    "disease_id": "OMIM:103580"
+  },
+  {
+    "case_id": "PE_002",
+    "disease_id": "OMIM:103580"
+  },
+  {
+    "case_id": "PE_003",
+    "disease_id": "OMIM:104530"
+  },
+  {
+    "case_id": "PE_004",
+    "disease_id": "OMIM:104530"
+  },
+  {
+    "case_id": "PE_005",
+    "disease_id": "OMIM:107970"
+  },
+  {
+    "case_id": "PE_006",
+    "disease_id": "OMIM:107970"
+  },
+  {
+    "case_id": "PE_007",
+    "disease_id": "OMIM:117360"
+  },
+  {
+    "case_id": "PE_008",
+    "disease_id": "OMIM:117360"
+  },
+  {
+    "case_id": "PE_009",
+    "disease_id": "OMIM:129600"
+  },
+  {
+    "case_id": "PE_010",
+    "disease_id": "OMIM:129600"
+  },
+  {
+    "case_id": "PE_011",
+    "disease_id": "OMIM:130050"
+  },
+  {
+    "case_id": "PE_012",
+    "disease_id": "OMIM:130050"
+  },
+  {
+    "case_id": "PE_013",
+    "disease_id": "OMIM:132800"
+  },
+  {
+    "case_id": "PE_014",
+    "disease_id": "OMIM:132800"
+  },
+  {
+    "case_id": "PE_015",
+    "disease_id": "OMIM:147791"
+  },
+  {
+    "case_id": "PE_016",
+    "disease_id": "OMIM:147791"
+  },
+  {
+    "case_id": "PE_017",
+    "disease_id": "OMIM:151100"
+  },
+  {
+    "case_id": "PE_018",
+    "disease_id": "OMIM:151100"
+  },
+  {
+    "case_id": "PE_019",
+    "disease_id": "OMIM:154400"
+  },
+  {
+    "case_id": "PE_020",
+    "disease_id": "OMIM:154400"
+  },
+  {
+    "case_id": "PE_021",
+    "disease_id": "OMIM:154500"
+  },
+  {
+    "case_id": "PE_022",
+    "disease_id": "OMIM:154500"
+  },
+  {
+    "case_id": "PE_023",
+    "disease_id": "OMIM:156250"
+  },
+  {
+    "case_id": "PE_024",
+    "disease_id": "OMIM:156250"
+  },
+  {
+    "case_id": "PE_025",
+    "disease_id": "OMIM:159900"
+  },
+  {
+    "case_id": "PE_026",
+    "disease_id": "OMIM:159900"
+  },
+  {
+    "case_id": "PE_027",
+    "disease_id": "OMIM:163950"
+  },
+  {
+    "case_id": "PE_028",
+    "disease_id": "OMIM:163950"
+  },
+  {
+    "case_id": "PE_029",
+    "disease_id": "OMIM:175050"
+  },
+  {
+    "case_id": "PE_030",
+    "disease_id": "OMIM:175050"
+  },
+  {
+    "case_id": "PE_031",
+    "disease_id": "OMIM:184900"
+  },
+  {
+    "case_id": "PE_032",
+    "disease_id": "OMIM:184900"
+  },
+  {
+    "case_id": "PE_033",
+    "disease_id": "OMIM:188400"
+  },
+  {
+    "case_id": "PE_034",
+    "disease_id": "OMIM:188400"
+  },
+  {
+    "case_id": "PE_035",
+    "disease_id": "OMIM:201910"
+  },
+  {
+    "case_id": "PE_036",
+    "disease_id": "OMIM:201910"
+  },
+  {
+    "case_id": "PE_037",
+    "disease_id": "OMIM:206700"
+  },
+  {
+    "case_id": "PE_038",
+    "disease_id": "OMIM:206700"
+  },
+  {
+    "case_id": "PE_039",
+    "disease_id": "OMIM:222300"
+  },
+  {
+    "case_id": "PE_040",
+    "disease_id": "OMIM:222300"
+  },
+  {
+    "case_id": "PE_041",
+    "disease_id": "OMIM:231000"
+  },
+  {
+    "case_id": "PE_042",
+    "disease_id": "OMIM:231680"
+  },
+  {
+    "case_id": "PE_043",
+    "disease_id": "OMIM:233710"
+  },
+  {
+    "case_id": "PE_044",
+    "disease_id": "OMIM:233710"
+  },
+  {
+    "case_id": "PE_045",
+    "disease_id": "OMIM:241080"
+  },
+  {
+    "case_id": "PE_046",
+    "disease_id": "OMIM:241080"
+  },
+  {
+    "case_id": "PE_047",
+    "disease_id": "OMIM:243700"
+  },
+  {
+    "case_id": "PE_048",
+    "disease_id": "OMIM:243700"
+  },
+  {
+    "case_id": "PE_049",
+    "disease_id": "OMIM:248250"
+  },
+  {
+    "case_id": "PE_050",
+    "disease_id": "OMIM:248250"
+  },
+  {
+    "case_id": "PE_051",
+    "disease_id": "OMIM:257200"
+  },
+  {
+    "case_id": "PE_052",
+    "disease_id": "OMIM:264700"
+  },
+  {
+    "case_id": "PE_053",
+    "disease_id": "OMIM:272300"
+  },
+  {
+    "case_id": "PE_054",
+    "disease_id": "OMIM:272300"
+  },
+  {
+    "case_id": "PE_055",
+    "disease_id": "OMIM:273750"
+  },
+  {
+    "case_id": "PE_056",
+    "disease_id": "OMIM:273750"
+  },
+  {
+    "case_id": "PE_057",
+    "disease_id": "OMIM:300088"
+  },
+  {
+    "case_id": "PE_058",
+    "disease_id": "OMIM:300088"
+  },
+  {
+    "case_id": "PE_059",
+    "disease_id": "OMIM:301071"
+  },
+  {
+    "case_id": "PE_060",
+    "disease_id": "OMIM:301071"
+  },
+  {
+    "case_id": "PE_061",
+    "disease_id": "OMIM:301109"
+  },
+  {
+    "case_id": "PE_062",
+    "disease_id": "OMIM:301109"
+  },
+  {
+    "case_id": "PE_063",
+    "disease_id": "OMIM:301116"
+  },
+  {
+    "case_id": "PE_064",
+    "disease_id": "OMIM:301116"
+  },
+  {
+    "case_id": "PE_065",
+    "disease_id": "OMIM:301127"
+  },
+  {
+    "case_id": "PE_066",
+    "disease_id": "OMIM:301127"
+  },
+  {
+    "case_id": "PE_067",
+    "disease_id": "OMIM:301132"
+  },
+  {
+    "case_id": "PE_068",
+    "disease_id": "OMIM:301132"
+  },
+  {
+    "case_id": "PE_069",
+    "disease_id": "OMIM:301133"
+  },
+  {
+    "case_id": "PE_070",
+    "disease_id": "OMIM:301133"
+  },
+  {
+    "case_id": "PE_071",
+    "disease_id": "OMIM:301134"
+  },
+  {
+    "case_id": "PE_072",
+    "disease_id": "OMIM:301134"
+  },
+  {
+    "case_id": "PE_073",
+    "disease_id": "OMIM:301137"
+  },
+  {
+    "case_id": "PE_074",
+    "disease_id": "OMIM:301137"
+  },
+  {
+    "case_id": "PE_075",
+    "disease_id": "OMIM:301148"
+  },
+  {
+    "case_id": "PE_076",
+    "disease_id": "OMIM:301148"
+  },
+  {
+    "case_id": "PE_077",
+    "disease_id": "OMIM:301163"
+  },
+  {
+    "case_id": "PE_078",
+    "disease_id": "OMIM:301163"
+  },
+  {
+    "case_id": "PE_079",
+    "disease_id": "OMIM:500018"
+  },
+  {
+    "case_id": "PE_080",
+    "disease_id": "OMIM:500018"
+  },
+  {
+    "case_id": "PE_081",
+    "disease_id": "OMIM:601088"
+  },
+  {
+    "case_id": "PE_082",
+    "disease_id": "OMIM:601674"
+  },
+  {
+    "case_id": "PE_083",
+    "disease_id": "OMIM:601674"
+  },
+  {
+    "case_id": "PE_084",
+    "disease_id": "OMIM:601718"
+  },
+  {
+    "case_id": "PE_085",
+    "disease_id": "OMIM:601869"
+  },
+  {
+    "case_id": "PE_086",
+    "disease_id": "OMIM:601869"
+  },
+  {
+    "case_id": "PE_087",
+    "disease_id": "OMIM:601977"
+  },
+  {
+    "case_id": "PE_088",
+    "disease_id": "OMIM:603554"
+  },
+  {
+    "case_id": "PE_089",
+    "disease_id": "OMIM:603554"
+  },
+  {
+    "case_id": "PE_090",
+    "disease_id": "OMIM:604377"
+  },
+  {
+    "case_id": "PE_091",
+    "disease_id": "OMIM:604377"
+  },
+  {
+    "case_id": "PE_092",
+    "disease_id": "OMIM:605275"
+  },
+  {
+    "case_id": "PE_093",
+    "disease_id": "OMIM:605275"
+  },
+  {
+    "case_id": "PE_094",
+    "disease_id": "OMIM:606217"
+  },
+  {
+    "case_id": "PE_095",
+    "disease_id": "OMIM:606217"
+  },
+  {
+    "case_id": "PE_096",
+    "disease_id": "OMIM:606574"
+  },
+  {
+    "case_id": "PE_097",
+    "disease_id": "OMIM:606574"
+  },
+  {
+    "case_id": "PE_098",
+    "disease_id": "OMIM:606658"
+  },
+  {
+    "case_id": "PE_099",
+    "disease_id": "OMIM:606658"
+  },
+  {
+    "case_id": "PE_100",
+    "disease_id": "OMIM:606777"
+  },
+  {
+    "case_id": "PE_101",
+    "disease_id": "OMIM:606777"
+  },
+  {
+    "case_id": "PE_102",
+    "disease_id": "OMIM:608194"
+  },
+  {
+    "case_id": "PE_103",
+    "disease_id": "OMIM:608194"
+  },
+  {
+    "case_id": "PE_104",
+    "disease_id": "OMIM:608908"
+  },
+  {
+    "case_id": "PE_105",
+    "disease_id": "OMIM:608908"
+  },
+  {
+    "case_id": "PE_106",
+    "disease_id": "OMIM:609296"
+  },
+  {
+    "case_id": "PE_107",
+    "disease_id": "OMIM:609296"
+  },
+  {
+    "case_id": "PE_108",
+    "disease_id": "OMIM:609622"
+  },
+  {
+    "case_id": "PE_109",
+    "disease_id": "OMIM:609622"
+  },
+  {
+    "case_id": "PE_110",
+    "disease_id": "OMIM:609889"
+  },
+  {
+    "case_id": "PE_111",
+    "disease_id": "OMIM:609889"
+  },
+  {
+    "case_id": "PE_112",
+    "disease_id": "OMIM:610549"
+  },
+  {
+    "case_id": "PE_113",
+    "disease_id": "OMIM:610549"
+  },
+  {
+    "case_id": "PE_114",
+    "disease_id": "OMIM:611276"
+  },
+  {
+    "case_id": "PE_115",
+    "disease_id": "OMIM:611276"
+  },
+  {
+    "case_id": "PE_116",
+    "disease_id": "OMIM:611291"
+  },
+  {
+    "case_id": "PE_117",
+    "disease_id": "OMIM:611291"
+  },
+  {
+    "case_id": "PE_118",
+    "disease_id": "OMIM:612313"
+  },
+  {
+    "case_id": "PE_119",
+    "disease_id": "OMIM:612313"
+  },
+  {
+    "case_id": "PE_120",
+    "disease_id": "OMIM:612463"
+  },
+  {
+    "case_id": "PE_121",
+    "disease_id": "OMIM:612463"
+  },
+  {
+    "case_id": "PE_122",
+    "disease_id": "OMIM:612718"
+  },
+  {
+    "case_id": "PE_123",
+    "disease_id": "OMIM:612718"
+  },
+  {
+    "case_id": "PE_124",
+    "disease_id": "OMIM:613268"
+  },
+  {
+    "case_id": "PE_125",
+    "disease_id": "OMIM:613268"
+  },
+  {
+    "case_id": "PE_126",
+    "disease_id": "OMIM:613477"
+  },
+  {
+    "case_id": "PE_127",
+    "disease_id": "OMIM:613477"
+  },
+  {
+    "case_id": "PE_128",
+    "disease_id": "OMIM:613566"
+  },
+  {
+    "case_id": "PE_129",
+    "disease_id": "OMIM:613670"
+  },
+  {
+    "case_id": "PE_130",
+    "disease_id": "OMIM:613670"
+  },
+  {
+    "case_id": "PE_131",
+    "disease_id": "OMIM:613721"
+  },
+  {
+    "case_id": "PE_132",
+    "disease_id": "OMIM:613721"
+  },
+  {
+    "case_id": "PE_133",
+    "disease_id": "OMIM:613795"
+  },
+  {
+    "case_id": "PE_134",
+    "disease_id": "OMIM:613795"
+  },
+  {
+    "case_id": "PE_135",
+    "disease_id": "OMIM:613826"
+  },
+  {
+    "case_id": "PE_136",
+    "disease_id": "OMIM:613826"
+  },
+  {
+    "case_id": "PE_137",
+    "disease_id": "OMIM:614199"
+  },
+  {
+    "case_id": "PE_138",
+    "disease_id": "OMIM:614199"
+  },
+  {
+    "case_id": "PE_139",
+    "disease_id": "OMIM:614800"
+  },
+  {
+    "case_id": "PE_140",
+    "disease_id": "OMIM:614800"
+  },
+  {
+    "case_id": "PE_141",
+    "disease_id": "OMIM:614923"
+  },
+  {
+    "case_id": "PE_142",
+    "disease_id": "OMIM:614923"
+  },
+  {
+    "case_id": "PE_143",
+    "disease_id": "OMIM:615032"
+  },
+  {
+    "case_id": "PE_144",
+    "disease_id": "OMIM:615032"
+  },
+  {
+    "case_id": "PE_145",
+    "disease_id": "OMIM:615109"
+  },
+  {
+    "case_id": "PE_146",
+    "disease_id": "OMIM:615109"
+  },
+  {
+    "case_id": "PE_147",
+    "disease_id": "OMIM:615349"
+  },
+  {
+    "case_id": "PE_148",
+    "disease_id": "OMIM:615349"
+  },
+  {
+    "case_id": "PE_149",
+    "disease_id": "OMIM:615471"
+  },
+  {
+    "case_id": "PE_150",
+    "disease_id": "OMIM:615471"
+  },
+  {
+    "case_id": "PE_151",
+    "disease_id": "OMIM:615744"
+  },
+  {
+    "case_id": "PE_152",
+    "disease_id": "OMIM:615744"
+  },
+  {
+    "case_id": "PE_153",
+    "disease_id": "OMIM:615829"
+  },
+  {
+    "case_id": "PE_154",
+    "disease_id": "OMIM:615829"
+  },
+  {
+    "case_id": "PE_155",
+    "disease_id": "OMIM:615994"
+  },
+  {
+    "case_id": "PE_156",
+    "disease_id": "OMIM:616364"
+  },
+  {
+    "case_id": "PE_157",
+    "disease_id": "OMIM:616364"
+  },
+  {
+    "case_id": "PE_158",
+    "disease_id": "OMIM:616370"
+  },
+  {
+    "case_id": "PE_159",
+    "disease_id": "OMIM:616370"
+  },
+  {
+    "case_id": "PE_160",
+    "disease_id": "OMIM:616390"
+  },
+  {
+    "case_id": "PE_161",
+    "disease_id": "OMIM:616390"
+  },
+  {
+    "case_id": "PE_162",
+    "disease_id": "OMIM:616457"
+  },
+  {
+    "case_id": "PE_163",
+    "disease_id": "OMIM:616457"
+  },
+  {
+    "case_id": "PE_164",
+    "disease_id": "OMIM:616521"
+  },
+  {
+    "case_id": "PE_165",
+    "disease_id": "OMIM:616564"
+  },
+  {
+    "case_id": "PE_166",
+    "disease_id": "OMIM:616564"
+  },
+  {
+    "case_id": "PE_167",
+    "disease_id": "OMIM:616873"
+  },
+  {
+    "case_id": "PE_168",
+    "disease_id": "OMIM:616873"
+  },
+  {
+    "case_id": "PE_169",
+    "disease_id": "OMIM:616914"
+  },
+  {
+    "case_id": "PE_170",
+    "disease_id": "OMIM:616914"
+  },
+  {
+    "case_id": "PE_171",
+    "disease_id": "OMIM:616977"
+  },
+  {
+    "case_id": "PE_172",
+    "disease_id": "OMIM:616977"
+  },
+  {
+    "case_id": "PE_173",
+    "disease_id": "OMIM:617123"
+  },
+  {
+    "case_id": "PE_174",
+    "disease_id": "OMIM:617123"
+  },
+  {
+    "case_id": "PE_175",
+    "disease_id": "OMIM:617140"
+  },
+  {
+    "case_id": "PE_176",
+    "disease_id": "OMIM:617140"
+  },
+  {
+    "case_id": "PE_177",
+    "disease_id": "OMIM:617225"
+  },
+  {
+    "case_id": "PE_178",
+    "disease_id": "OMIM:617225"
+  },
+  {
+    "case_id": "PE_179",
+    "disease_id": "OMIM:617297"
+  },
+  {
+    "case_id": "PE_180",
+    "disease_id": "OMIM:617297"
+  },
+  {
+    "case_id": "PE_181",
+    "disease_id": "OMIM:617988"
+  },
+  {
+    "case_id": "PE_182",
+    "disease_id": "OMIM:617988"
+  },
+  {
+    "case_id": "PE_183",
+    "disease_id": "OMIM:618149"
+  },
+  {
+    "case_id": "PE_184",
+    "disease_id": "OMIM:618149"
+  },
+  {
+    "case_id": "PE_185",
+    "disease_id": "OMIM:618343"
+  },
+  {
+    "case_id": "PE_186",
+    "disease_id": "OMIM:618343"
+  },
+  {
+    "case_id": "PE_187",
+    "disease_id": "OMIM:618443"
+  },
+  {
+    "case_id": "PE_188",
+    "disease_id": "OMIM:618443"
+  },
+  {
+    "case_id": "PE_189",
+    "disease_id": "OMIM:618499"
+  },
+  {
+    "case_id": "PE_190",
+    "disease_id": "OMIM:618499"
+  },
+  {
+    "case_id": "PE_191",
+    "disease_id": "OMIM:618619"
+  },
+  {
+    "case_id": "PE_192",
+    "disease_id": "OMIM:618619"
+  },
+  {
+    "case_id": "PE_193",
+    "disease_id": "OMIM:618998"
+  },
+  {
+    "case_id": "PE_194",
+    "disease_id": "OMIM:619375"
+  },
+  {
+    "case_id": "PE_195",
+    "disease_id": "OMIM:619375"
+  },
+  {
+    "case_id": "PE_196",
+    "disease_id": "OMIM:619598"
+  },
+  {
+    "case_id": "PE_197",
+    "disease_id": "OMIM:619598"
+  },
+  {
+    "case_id": "PE_198",
+    "disease_id": "OMIM:619656"
+  },
+  {
+    "case_id": "PE_199",
+    "disease_id": "OMIM:619656"
+  },
+  {
+    "case_id": "PE_200",
+    "disease_id": "OMIM:619657"
+  },
+  {
+    "case_id": "PE_201",
+    "disease_id": "OMIM:619657"
+  },
+  {
+    "case_id": "PE_202",
+    "disease_id": "OMIM:620139"
+  },
+  {
+    "case_id": "PE_203",
+    "disease_id": "OMIM:620139"
+  },
+  {
+    "case_id": "PE_204",
+    "disease_id": "OMIM:620344"
+  },
+  {
+    "case_id": "PE_205",
+    "disease_id": "OMIM:620344"
+  },
+  {
+    "case_id": "PE_206",
+    "disease_id": "OMIM:620376"
+  },
+  {
+    "case_id": "PE_207",
+    "disease_id": "OMIM:620376"
+  },
+  {
+    "case_id": "PE_208",
+    "disease_id": "OMIM:620401"
+  },
+  {
+    "case_id": "PE_209",
+    "disease_id": "OMIM:620401"
+  },
+  {
+    "case_id": "PE_210",
+    "disease_id": "OMIM:620402"
+  },
+  {
+    "case_id": "PE_211",
+    "disease_id": "OMIM:620402"
+  },
+  {
+    "case_id": "PE_212",
+    "disease_id": "OMIM:620423"
+  },
+  {
+    "case_id": "PE_213",
+    "disease_id": "OMIM:620423"
+  },
+  {
+    "case_id": "PE_214",
+    "disease_id": "OMIM:620428"
+  },
+  {
+    "case_id": "PE_215",
+    "disease_id": "OMIM:620428"
+  },
+  {
+    "case_id": "PE_216",
+    "disease_id": "OMIM:620430"
+  },
+  {
+    "case_id": "PE_217",
+    "disease_id": "OMIM:620430"
+  },
+  {
+    "case_id": "PE_218",
+    "disease_id": "OMIM:620449"
+  },
+  {
+    "case_id": "PE_219",
+    "disease_id": "OMIM:620449"
+  },
+  {
+    "case_id": "PE_220",
+    "disease_id": "OMIM:620450"
+  },
+  {
+    "case_id": "PE_221",
+    "disease_id": "OMIM:620450"
+  },
+  {
+    "case_id": "PE_222",
+    "disease_id": "OMIM:620451"
+  },
+  {
+    "case_id": "PE_223",
+    "disease_id": "OMIM:620451"
+  },
+  {
+    "case_id": "PE_224",
+    "disease_id": "OMIM:620456"
+  },
+  {
+    "case_id": "PE_225",
+    "disease_id": "OMIM:620456"
+  },
+  {
+    "case_id": "PE_226",
+    "disease_id": "OMIM:620458"
+  },
+  {
+    "case_id": "PE_227",
+    "disease_id": "OMIM:620458"
+  },
+  {
+    "case_id": "PE_228",
+    "disease_id": "OMIM:620460"
+  },
+  {
+    "case_id": "PE_229",
+    "disease_id": "OMIM:620460"
+  },
+  {
+    "case_id": "PE_230",
+    "disease_id": "OMIM:620475"
+  },
+  {
+    "case_id": "PE_231",
+    "disease_id": "OMIM:620475"
+  },
+  {
+    "case_id": "PE_232",
+    "disease_id": "OMIM:620494"
+  },
+  {
+    "case_id": "PE_233",
+    "disease_id": "OMIM:620494"
+  },
+  {
+    "case_id": "PE_234",
+    "disease_id": "OMIM:620502"
+  },
+  {
+    "case_id": "PE_235",
+    "disease_id": "OMIM:620502"
+  },
+  {
+    "case_id": "PE_236",
+    "disease_id": "OMIM:620519"
+  },
+  {
+    "case_id": "PE_237",
+    "disease_id": "OMIM:620519"
+  },
+  {
+    "case_id": "PE_238",
+    "disease_id": "OMIM:620528"
+  },
+  {
+    "case_id": "PE_239",
+    "disease_id": "OMIM:620528"
+  },
+  {
+    "case_id": "PE_240",
+    "disease_id": "OMIM:620535"
+  },
+  {
+    "case_id": "PE_241",
+    "disease_id": "OMIM:620535"
+  },
+  {
+    "case_id": "PE_242",
+    "disease_id": "OMIM:620538"
+  },
+  {
+    "case_id": "PE_243",
+    "disease_id": "OMIM:620538"
+  },
+  {
+    "case_id": "PE_244",
+    "disease_id": "OMIM:620540"
+  },
+  {
+    "case_id": "PE_245",
+    "disease_id": "OMIM:620540"
+  },
+  {
+    "case_id": "PE_246",
+    "disease_id": "OMIM:620545"
+  },
+  {
+    "case_id": "PE_247",
+    "disease_id": "OMIM:620545"
+  },
+  {
+    "case_id": "PE_248",
+    "disease_id": "OMIM:620568"
+  },
+  {
+    "case_id": "PE_249",
+    "disease_id": "OMIM:620568"
+  },
+  {
+    "case_id": "PE_250",
+    "disease_id": "OMIM:620570"
+  },
+  {
+    "case_id": "PE_251",
+    "disease_id": "OMIM:620570"
+  },
+  {
+    "case_id": "PE_252",
+    "disease_id": "OMIM:620603"
+  },
+  {
+    "case_id": "PE_253",
+    "disease_id": "OMIM:620603"
+  },
+  {
+    "case_id": "PE_254",
+    "disease_id": "OMIM:620607"
+  },
+  {
+    "case_id": "PE_255",
+    "disease_id": "OMIM:620607"
+  },
+  {
+    "case_id": "PE_256",
+    "disease_id": "OMIM:620629"
+  },
+  {
+    "case_id": "PE_257",
+    "disease_id": "OMIM:620629"
+  },
+  {
+    "case_id": "PE_258",
+    "disease_id": "OMIM:620641"
+  },
+  {
+    "case_id": "PE_259",
+    "disease_id": "OMIM:620641"
+  },
+  {
+    "case_id": "PE_260",
+    "disease_id": "OMIM:620642"
+  },
+  {
+    "case_id": "PE_261",
+    "disease_id": "OMIM:620642"
+  },
+  {
+    "case_id": "PE_262",
+    "disease_id": "OMIM:620647"
+  },
+  {
+    "case_id": "PE_263",
+    "disease_id": "OMIM:620647"
+  },
+  {
+    "case_id": "PE_264",
+    "disease_id": "OMIM:620651"
+  },
+  {
+    "case_id": "PE_265",
+    "disease_id": "OMIM:620651"
+  },
+  {
+    "case_id": "PE_266",
+    "disease_id": "OMIM:620653"
+  },
+  {
+    "case_id": "PE_267",
+    "disease_id": "OMIM:620653"
+  },
+  {
+    "case_id": "PE_268",
+    "disease_id": "OMIM:620655"
+  },
+  {
+    "case_id": "PE_269",
+    "disease_id": "OMIM:620655"
+  },
+  {
+    "case_id": "PE_270",
+    "disease_id": "OMIM:620657"
+  },
+  {
+    "case_id": "PE_271",
+    "disease_id": "OMIM:620657"
+  },
+  {
+    "case_id": "PE_272",
+    "disease_id": "OMIM:620658"
+  },
+  {
+    "case_id": "PE_273",
+    "disease_id": "OMIM:620658"
+  },
+  {
+    "case_id": "PE_274",
+    "disease_id": "OMIM:620659"
+  },
+  {
+    "case_id": "PE_275",
+    "disease_id": "OMIM:620659"
+  },
+  {
+    "case_id": "PE_276",
+    "disease_id": "OMIM:620662"
+  },
+  {
+    "case_id": "PE_277",
+    "disease_id": "OMIM:620662"
+  },
+  {
+    "case_id": "PE_278",
+    "disease_id": "OMIM:620663"
+  },
+  {
+    "case_id": "PE_279",
+    "disease_id": "OMIM:620663"
+  },
+  {
+    "case_id": "PE_280",
+    "disease_id": "OMIM:620668"
+  },
+  {
+    "case_id": "PE_281",
+    "disease_id": "OMIM:620668"
+  },
+  {
+    "case_id": "PE_282",
+    "disease_id": "OMIM:620674"
+  },
+  {
+    "case_id": "PE_283",
+    "disease_id": "OMIM:620680"
+  },
+  {
+    "case_id": "PE_284",
+    "disease_id": "OMIM:620680"
+  },
+  {
+    "case_id": "PE_285",
+    "disease_id": "OMIM:620686"
+  },
+  {
+    "case_id": "PE_286",
+    "disease_id": "OMIM:620686"
+  },
+  {
+    "case_id": "PE_287",
+    "disease_id": "OMIM:620688"
+  },
+  {
+    "case_id": "PE_288",
+    "disease_id": "OMIM:620688"
+  },
+  {
+    "case_id": "PE_289",
+    "disease_id": "OMIM:620700"
+  },
+  {
+    "case_id": "PE_290",
+    "disease_id": "OMIM:620700"
+  },
+  {
+    "case_id": "PE_291",
+    "disease_id": "OMIM:620703"
+  },
+  {
+    "case_id": "PE_292",
+    "disease_id": "OMIM:620703"
+  },
+  {
+    "case_id": "PE_293",
+    "disease_id": "OMIM:620704"
+  },
+  {
+    "case_id": "PE_294",
+    "disease_id": "OMIM:620704"
+  },
+  {
+    "case_id": "PE_295",
+    "disease_id": "OMIM:620705"
+  },
+  {
+    "case_id": "PE_296",
+    "disease_id": "OMIM:620705"
+  },
+  {
+    "case_id": "PE_297",
+    "disease_id": "OMIM:620711"
+  },
+  {
+    "case_id": "PE_298",
+    "disease_id": "OMIM:620711"
+  },
+  {
+    "case_id": "PE_299",
+    "disease_id": "OMIM:620712"
+  },
+  {
+    "case_id": "PE_300",
+    "disease_id": "OMIM:620712"
+  },
+  {
+    "case_id": "PE_301",
+    "disease_id": "OMIM:620714"
+  },
+  {
+    "case_id": "PE_302",
+    "disease_id": "OMIM:620714"
+  },
+  {
+    "case_id": "PE_303",
+    "disease_id": "OMIM:620718"
+  },
+  {
+    "case_id": "PE_304",
+    "disease_id": "OMIM:620718"
+  },
+  {
+    "case_id": "PE_305",
+    "disease_id": "OMIM:620726"
+  },
+  {
+    "case_id": "PE_306",
+    "disease_id": "OMIM:620726"
+  },
+  {
+    "case_id": "PE_307",
+    "disease_id": "OMIM:620727"
+  },
+  {
+    "case_id": "PE_308",
+    "disease_id": "OMIM:620727"
+  },
+  {
+    "case_id": "PE_309",
+    "disease_id": "OMIM:620728"
+  },
+  {
+    "case_id": "PE_310",
+    "disease_id": "OMIM:620728"
+  },
+  {
+    "case_id": "PE_311",
+    "disease_id": "OMIM:620732"
+  },
+  {
+    "case_id": "PE_312",
+    "disease_id": "OMIM:620732"
+  },
+  {
+    "case_id": "PE_313",
+    "disease_id": "OMIM:620744"
+  },
+  {
+    "case_id": "PE_314",
+    "disease_id": "OMIM:620744"
+  },
+  {
+    "case_id": "PE_315",
+    "disease_id": "OMIM:620745"
+  },
+  {
+    "case_id": "PE_316",
+    "disease_id": "OMIM:620745"
+  },
+  {
+    "case_id": "PE_317",
+    "disease_id": "OMIM:620746"
+  },
+  {
+    "case_id": "PE_318",
+    "disease_id": "OMIM:620746"
+  },
+  {
+    "case_id": "PE_319",
+    "disease_id": "OMIM:620747"
+  },
+  {
+    "case_id": "PE_320",
+    "disease_id": "OMIM:620747"
+  },
+  {
+    "case_id": "PE_321",
+    "disease_id": "OMIM:620748"
+  },
+  {
+    "case_id": "PE_322",
+    "disease_id": "OMIM:620748"
+  },
+  {
+    "case_id": "PE_323",
+    "disease_id": "OMIM:620755"
+  },
+  {
+    "case_id": "PE_324",
+    "disease_id": "OMIM:620755"
+  },
+  {
+    "case_id": "PE_325",
+    "disease_id": "OMIM:620771"
+  },
+  {
+    "case_id": "PE_326",
+    "disease_id": "OMIM:620771"
+  },
+  {
+    "case_id": "PE_327",
+    "disease_id": "OMIM:620772"
+  },
+  {
+    "case_id": "PE_328",
+    "disease_id": "OMIM:620772"
+  },
+  {
+    "case_id": "PE_329",
+    "disease_id": "OMIM:620774"
+  },
+  {
+    "case_id": "PE_330",
+    "disease_id": "OMIM:620774"
+  },
+  {
+    "case_id": "PE_331",
+    "disease_id": "OMIM:620776"
+  },
+  {
+    "case_id": "PE_332",
+    "disease_id": "OMIM:620776"
+  },
+  {
+    "case_id": "PE_333",
+    "disease_id": "OMIM:620779"
+  },
+  {
+    "case_id": "PE_334",
+    "disease_id": "OMIM:620779"
+  },
+  {
+    "case_id": "PE_335",
+    "disease_id": "OMIM:620780"
+  },
+  {
+    "case_id": "PE_336",
+    "disease_id": "OMIM:620780"
+  },
+  {
+    "case_id": "PE_337",
+    "disease_id": "OMIM:620789"
+  },
+  {
+    "case_id": "PE_338",
+    "disease_id": "OMIM:620789"
+  },
+  {
+    "case_id": "PE_339",
+    "disease_id": "OMIM:620790"
+  },
+  {
+    "case_id": "PE_340",
+    "disease_id": "OMIM:620790"
+  },
+  {
+    "case_id": "PE_341",
+    "disease_id": "OMIM:620793"
+  },
+  {
+    "case_id": "PE_342",
+    "disease_id": "OMIM:620793"
+  },
+  {
+    "case_id": "PE_343",
+    "disease_id": "OMIM:620795"
+  },
+  {
+    "case_id": "PE_344",
+    "disease_id": "OMIM:620795"
+  },
+  {
+    "case_id": "PE_345",
+    "disease_id": "OMIM:620796"
+  },
+  {
+    "case_id": "PE_346",
+    "disease_id": "OMIM:620796"
+  },
+  {
+    "case_id": "PE_347",
+    "disease_id": "OMIM:620813"
+  },
+  {
+    "case_id": "PE_348",
+    "disease_id": "OMIM:620813"
+  },
+  {
+    "case_id": "PE_349",
+    "disease_id": "OMIM:620814"
+  },
+  {
+    "case_id": "PE_350",
+    "disease_id": "OMIM:620815"
+  },
+  {
+    "case_id": "PE_351",
+    "disease_id": "OMIM:620815"
+  },
+  {
+    "case_id": "PE_352",
+    "disease_id": "OMIM:620816"
+  },
+  {
+    "case_id": "PE_353",
+    "disease_id": "OMIM:620816"
+  },
+  {
+    "case_id": "PE_354",
+    "disease_id": "OMIM:620817"
+  },
+  {
+    "case_id": "PE_355",
+    "disease_id": "OMIM:620817"
+  },
+  {
+    "case_id": "PE_356",
+    "disease_id": "OMIM:620819"
+  },
+  {
+    "case_id": "PE_357",
+    "disease_id": "OMIM:620819"
+  },
+  {
+    "case_id": "PE_358",
+    "disease_id": "OMIM:620820"
+  },
+  {
+    "case_id": "PE_359",
+    "disease_id": "OMIM:620820"
+  },
+  {
+    "case_id": "PE_360",
+    "disease_id": "OMIM:620840"
+  },
+  {
+    "case_id": "PE_361",
+    "disease_id": "OMIM:620840"
+  },
+  {
+    "case_id": "PE_362",
+    "disease_id": "OMIM:620854"
+  },
+  {
+    "case_id": "PE_363",
+    "disease_id": "OMIM:620854"
+  },
+  {
+    "case_id": "PE_364",
+    "disease_id": "OMIM:620877"
+  },
+  {
+    "case_id": "PE_365",
+    "disease_id": "OMIM:620877"
+  },
+  {
+    "case_id": "PE_366",
+    "disease_id": "OMIM:620903"
+  },
+  {
+    "case_id": "PE_367",
+    "disease_id": "OMIM:620903"
+  },
+  {
+    "case_id": "PE_368",
+    "disease_id": "OMIM:620911"
+  },
+  {
+    "case_id": "PE_369",
+    "disease_id": "OMIM:620911"
+  },
+  {
+    "case_id": "PE_370",
+    "disease_id": "OMIM:620917"
+  },
+  {
+    "case_id": "PE_371",
+    "disease_id": "OMIM:620917"
+  },
+  {
+    "case_id": "PE_372",
+    "disease_id": "OMIM:620923"
+  },
+  {
+    "case_id": "PE_373",
+    "disease_id": "OMIM:620923"
+  },
+  {
+    "case_id": "PE_374",
+    "disease_id": "OMIM:620931"
+  },
+  {
+    "case_id": "PE_375",
+    "disease_id": "OMIM:620931"
+  },
+  {
+    "case_id": "PE_376",
+    "disease_id": "OMIM:620937"
+  },
+  {
+    "case_id": "PE_377",
+    "disease_id": "OMIM:620937"
+  },
+  {
+    "case_id": "PE_378",
+    "disease_id": "OMIM:620939"
+  },
+  {
+    "case_id": "PE_379",
+    "disease_id": "OMIM:620939"
+  },
+  {
+    "case_id": "PE_380",
+    "disease_id": "OMIM:620940"
+  },
+  {
+    "case_id": "PE_381",
+    "disease_id": "OMIM:620958"
+  },
+  {
+    "case_id": "PE_382",
+    "disease_id": "OMIM:620958"
+  },
+  {
+    "case_id": "PE_383",
+    "disease_id": "OMIM:620960"
+  },
+  {
+    "case_id": "PE_384",
+    "disease_id": "OMIM:620960"
+  },
+  {
+    "case_id": "PE_385",
+    "disease_id": "OMIM:620964"
+  },
+  {
+    "case_id": "PE_386",
+    "disease_id": "OMIM:620964"
+  },
+  {
+    "case_id": "PE_387",
+    "disease_id": "OMIM:620968"
+  },
+  {
+    "case_id": "PE_388",
+    "disease_id": "OMIM:620968"
+  },
+  {
+    "case_id": "PE_389",
+    "disease_id": "OMIM:620969"
+  },
+  {
+    "case_id": "PE_390",
+    "disease_id": "OMIM:620969"
+  },
+  {
+    "case_id": "PE_391",
+    "disease_id": "OMIM:620978"
+  },
+  {
+    "case_id": "PE_392",
+    "disease_id": "OMIM:620978"
+  },
+  {
+    "case_id": "PE_393",
+    "disease_id": "OMIM:620983"
+  },
+  {
+    "case_id": "PE_394",
+    "disease_id": "OMIM:620983"
+  },
+  {
+    "case_id": "PE_395",
+    "disease_id": "OMIM:620985"
+  },
+  {
+    "case_id": "PE_396",
+    "disease_id": "OMIM:620985"
+  },
+  {
+    "case_id": "PE_397",
+    "disease_id": "OMIM:620990"
+  },
+  {
+    "case_id": "PE_398",
+    "disease_id": "OMIM:620990"
+  },
+  {
+    "case_id": "PE_399",
+    "disease_id": "OMIM:621001"
+  },
+  {
+    "case_id": "PE_400",
+    "disease_id": "OMIM:621001"
+  },
+  {
+    "case_id": "PE_401",
+    "disease_id": "OMIM:621002"
+  },
+  {
+    "case_id": "PE_402",
+    "disease_id": "OMIM:621002"
+  },
+  {
+    "case_id": "PE_403",
+    "disease_id": "OMIM:621010"
+  },
+  {
+    "case_id": "PE_404",
+    "disease_id": "OMIM:621010"
+  },
+  {
+    "case_id": "PE_405",
+    "disease_id": "OMIM:621016"
+  },
+  {
+    "case_id": "PE_406",
+    "disease_id": "OMIM:621016"
+  },
+  {
+    "case_id": "PE_407",
+    "disease_id": "OMIM:621021"
+  },
+  {
+    "case_id": "PE_408",
+    "disease_id": "OMIM:621021"
+  },
+  {
+    "case_id": "PE_409",
+    "disease_id": "OMIM:621034"
+  },
+  {
+    "case_id": "PE_410",
+    "disease_id": "OMIM:621034"
+  },
+  {
+    "case_id": "PE_411",
+    "disease_id": "OMIM:621060"
+  },
+  {
+    "case_id": "PE_412",
+    "disease_id": "OMIM:621060"
+  },
+  {
+    "case_id": "PE_413",
+    "disease_id": "OMIM:621063"
+  },
+  {
+    "case_id": "PE_414",
+    "disease_id": "OMIM:621063"
+  },
+  {
+    "case_id": "PE_415",
+    "disease_id": "OMIM:621071"
+  },
+  {
+    "case_id": "PE_416",
+    "disease_id": "OMIM:621071"
+  },
+  {
+    "case_id": "PE_417",
+    "disease_id": "OMIM:621078"
+  },
+  {
+    "case_id": "PE_418",
+    "disease_id": "OMIM:621078"
+  },
+  {
+    "case_id": "PE_419",
+    "disease_id": "OMIM:621079"
+  },
+  {
+    "case_id": "PE_420",
+    "disease_id": "OMIM:621079"
+  },
+  {
+    "case_id": "PE_421",
+    "disease_id": "OMIM:621091"
+  },
+  {
+    "case_id": "PE_422",
+    "disease_id": "OMIM:621091"
+  },
+  {
+    "case_id": "PE_423",
+    "disease_id": "OMIM:621093"
+  },
+  {
+    "case_id": "PE_424",
+    "disease_id": "OMIM:621093"
+  },
+  {
+    "case_id": "PE_425",
+    "disease_id": "OMIM:621096"
+  },
+  {
+    "case_id": "PE_426",
+    "disease_id": "OMIM:621096"
+  },
+  {
+    "case_id": "PE_427",
+    "disease_id": "OMIM:621099"
+  },
+  {
+    "case_id": "PE_428",
+    "disease_id": "OMIM:621099"
+  },
+  {
+    "case_id": "PE_429",
+    "disease_id": "OMIM:621122"
+  },
+  {
+    "case_id": "PE_430",
+    "disease_id": "OMIM:621122"
+  },
+  {
+    "case_id": "PE_431",
+    "disease_id": "OMIM:621129"
+  },
+  {
+    "case_id": "PE_432",
+    "disease_id": "OMIM:621129"
+  },
+  {
+    "case_id": "PE_433",
+    "disease_id": "OMIM:621130"
+  },
+  {
+    "case_id": "PE_434",
+    "disease_id": "OMIM:621152"
+  },
+  {
+    "case_id": "PE_435",
+    "disease_id": "OMIM:621152"
+  },
+  {
+    "case_id": "PE_436",
+    "disease_id": "OMIM:621160"
+  },
+  {
+    "case_id": "PE_437",
+    "disease_id": "OMIM:621160"
+  },
+  {
+    "case_id": "PE_438",
+    "disease_id": "OMIM:621164"
+  },
+  {
+    "case_id": "PE_439",
+    "disease_id": "OMIM:621164"
+  },
+  {
+    "case_id": "PE_440",
+    "disease_id": "OMIM:621169"
+  },
+  {
+    "case_id": "PE_441",
+    "disease_id": "OMIM:621169"
+  },
+  {
+    "case_id": "PE_442",
+    "disease_id": "OMIM:621170"
+  },
+  {
+    "case_id": "PE_443",
+    "disease_id": "OMIM:621170"
+  },
+  {
+    "case_id": "PE_444",
+    "disease_id": "OMIM:621180"
+  },
+  {
+    "case_id": "PE_445",
+    "disease_id": "OMIM:621180"
+  },
+  {
+    "case_id": "PE_446",
+    "disease_id": "OMIM:621182"
+  },
+  {
+    "case_id": "PE_447",
+    "disease_id": "OMIM:621182"
+  },
+  {
+    "case_id": "PE_448",
+    "disease_id": "OMIM:621184"
+  },
+  {
+    "case_id": "PE_449",
+    "disease_id": "OMIM:621184"
+  },
+  {
+    "case_id": "PE_450",
+    "disease_id": "OMIM:621185"
+  },
+  {
+    "case_id": "PE_451",
+    "disease_id": "OMIM:621185"
+  },
+  {
+    "case_id": "PE_452",
+    "disease_id": "OMIM:621191"
+  },
+  {
+    "case_id": "PE_453",
+    "disease_id": "OMIM:621191"
+  },
+  {
+    "case_id": "PE_454",
+    "disease_id": "OMIM:621193"
+  },
+  {
+    "case_id": "PE_455",
+    "disease_id": "OMIM:621193"
+  },
+  {
+    "case_id": "PE_456",
+    "disease_id": "OMIM:621196"
+  },
+  {
+    "case_id": "PE_457",
+    "disease_id": "OMIM:621196"
+  },
+  {
+    "case_id": "PE_458",
+    "disease_id": "OMIM:621201"
+  },
+  {
+    "case_id": "PE_459",
+    "disease_id": "OMIM:621201"
+  },
+  {
+    "case_id": "PE_460",
+    "disease_id": "OMIM:621209"
+  },
+  {
+    "case_id": "PE_461",
+    "disease_id": "OMIM:621209"
+  },
+  {
+    "case_id": "PE_462",
+    "disease_id": "OMIM:621214"
+  },
+  {
+    "case_id": "PE_463",
+    "disease_id": "OMIM:621214"
+  },
+  {
+    "case_id": "PE_464",
+    "disease_id": "OMIM:621220"
+  },
+  {
+    "case_id": "PE_465",
+    "disease_id": "OMIM:621220"
+  },
+  {
+    "case_id": "PE_466",
+    "disease_id": "OMIM:621232"
+  },
+  {
+    "case_id": "PE_467",
+    "disease_id": "OMIM:621232"
+  },
+  {
+    "case_id": "PE_468",
+    "disease_id": "OMIM:621235"
+  },
+  {
+    "case_id": "PE_469",
+    "disease_id": "OMIM:621235"
+  },
+  {
+    "case_id": "PE_470",
+    "disease_id": "OMIM:621236"
+  },
+  {
+    "case_id": "PE_471",
+    "disease_id": "OMIM:621236"
+  },
+  {
+    "case_id": "PE_472",
+    "disease_id": "OMIM:621250"
+  },
+  {
+    "case_id": "PE_473",
+    "disease_id": "OMIM:621250"
+  },
+  {
+    "case_id": "PE_474",
+    "disease_id": "OMIM:621251"
+  },
+  {
+    "case_id": "PE_475",
+    "disease_id": "OMIM:621251"
+  },
+  {
+    "case_id": "PE_476",
+    "disease_id": "OMIM:621258"
+  },
+  {
+    "case_id": "PE_477",
+    "disease_id": "OMIM:621258"
+  },
+  {
+    "case_id": "PE_478",
+    "disease_id": "OMIM:621259"
+  },
+  {
+    "case_id": "PE_479",
+    "disease_id": "OMIM:621263"
+  },
+  {
+    "case_id": "PE_480",
+    "disease_id": "OMIM:621263"
+  },
+  {
+    "case_id": "PE_481",
+    "disease_id": "OMIM:621269"
+  },
+  {
+    "case_id": "PE_482",
+    "disease_id": "OMIM:621269"
+  },
+  {
+    "case_id": "PE_483",
+    "disease_id": "OMIM:621270"
+  },
+  {
+    "case_id": "PE_484",
+    "disease_id": "OMIM:621270"
+  },
+  {
+    "case_id": "PE_485",
+    "disease_id": "OMIM:621277"
+  },
+  {
+    "case_id": "PE_486",
+    "disease_id": "OMIM:621277"
+  },
+  {
+    "case_id": "PE_487",
+    "disease_id": "OMIM:621280"
+  },
+  {
+    "case_id": "PE_488",
+    "disease_id": "OMIM:621280"
+  },
+  {
+    "case_id": "PE_489",
+    "disease_id": "OMIM:621285"
+  },
+  {
+    "case_id": "PE_490",
+    "disease_id": "OMIM:621285"
+  },
+  {
+    "case_id": "PE_491",
+    "disease_id": "OMIM:621295"
+  },
+  {
+    "case_id": "PE_492",
+    "disease_id": "OMIM:621295"
+  },
+  {
+    "case_id": "PE_493",
+    "disease_id": "OMIM:621304"
+  },
+  {
+    "case_id": "PE_494",
+    "disease_id": "OMIM:621304"
+  },
+  {
+    "case_id": "PE_495",
+    "disease_id": "OMIM:621307"
+  },
+  {
+    "case_id": "PE_496",
+    "disease_id": "OMIM:621307"
+  },
+  {
+    "case_id": "PE_497",
+    "disease_id": "OMIM:621328"
+  },
+  {
+    "case_id": "PE_498",
+    "disease_id": "OMIM:621328"
+  },
+  {
+    "case_id": "PE_499",
+    "disease_id": "OMIM:621331"
+  },
+  {
+    "case_id": "PE_500",
+    "disease_id": "OMIM:621331"
+  },
+  {
+    "case_id": "PE_501",
+    "disease_id": "OMIM:621332"
+  },
+  {
+    "case_id": "PE_502",
+    "disease_id": "OMIM:621332"
+  },
+  {
+    "case_id": "PE_503",
+    "disease_id": "OMIM:621333"
+  },
+  {
+    "case_id": "PE_504",
+    "disease_id": "OMIM:621333"
+  },
+  {
+    "case_id": "PE_505",
+    "disease_id": "OMIM:621336"
+  },
+  {
+    "case_id": "PE_506",
+    "disease_id": "OMIM:621336"
+  },
+  {
+    "case_id": "PE_507",
+    "disease_id": "OMIM:621337"
+  },
+  {
+    "case_id": "PE_508",
+    "disease_id": "OMIM:621337"
+  },
+  {
+    "case_id": "PE_509",
+    "disease_id": "OMIM:621345"
+  },
+  {
+    "case_id": "PE_510",
+    "disease_id": "OMIM:621345"
+  },
+  {
+    "case_id": "PE_511",
+    "disease_id": "OMIM:621354"
+  },
+  {
+    "case_id": "PE_512",
+    "disease_id": "OMIM:621354"
+  },
+  {
+    "case_id": "PE_513",
+    "disease_id": "OMIM:621367"
+  },
+  {
+    "case_id": "PE_514",
+    "disease_id": "OMIM:621367"
+  },
+  {
+    "case_id": "PE_515",
+    "disease_id": "OMIM:621369"
+  },
+  {
+    "case_id": "PE_516",
+    "disease_id": "OMIM:621369"
+  },
+  {
+    "case_id": "PE_517",
+    "disease_id": "OMIM:621371"
+  },
+  {
+    "case_id": "PE_518",
+    "disease_id": "OMIM:621371"
+  },
+  {
+    "case_id": "PE_519",
+    "disease_id": "OMIM:621373"
+  },
+  {
+    "case_id": "PE_520",
+    "disease_id": "OMIM:621373"
+  },
+  {
+    "case_id": "PE_521",
+    "disease_id": "OMIM:621375"
+  },
+  {
+    "case_id": "PE_522",
+    "disease_id": "OMIM:621375"
+  },
+  {
+    "case_id": "PE_523",
+    "disease_id": "OMIM:621377"
+  },
+  {
+    "case_id": "PE_524",
+    "disease_id": "OMIM:621377"
+  },
+  {
+    "case_id": "PE_525",
+    "disease_id": "OMIM:621379"
+  },
+  {
+    "case_id": "PE_526",
+    "disease_id": "OMIM:621379"
+  },
+  {
+    "case_id": "PE_527",
+    "disease_id": "OMIM:621387"
+  },
+  {
+    "case_id": "PE_528",
+    "disease_id": "OMIM:621393"
+  },
+  {
+    "case_id": "PE_529",
+    "disease_id": "OMIM:621393"
+  },
+  {
+    "case_id": "PE_530",
+    "disease_id": "OMIM:621405"
+  },
+  {
+    "case_id": "PE_531",
+    "disease_id": "OMIM:621405"
+  },
+  {
+    "case_id": "PE_532",
+    "disease_id": "OMIM:621409"
+  },
+  {
+    "case_id": "PE_533",
+    "disease_id": "OMIM:621415"
+  },
+  {
+    "case_id": "PE_534",
+    "disease_id": "OMIM:621415"
+  },
+  {
+    "case_id": "PE_535",
+    "disease_id": "OMIM:621431"
+  },
+  {
+    "case_id": "PE_536",
+    "disease_id": "OMIM:621431"
+  },
+  {
+    "case_id": "PE_537",
+    "disease_id": "OMIM:621433"
+  },
+  {
+    "case_id": "PE_538",
+    "disease_id": "OMIM:621433"
+  },
+  {
+    "case_id": "PE_539",
+    "disease_id": "OMIM:621434"
+  },
+  {
+    "case_id": "PE_540",
+    "disease_id": "OMIM:621434"
+  },
+  {
+    "case_id": "PE_541",
+    "disease_id": "OMIM:621435"
+  },
+  {
+    "case_id": "PE_542",
+    "disease_id": "OMIM:621449"
+  },
+  {
+    "case_id": "PE_543",
+    "disease_id": "OMIM:621449"
+  },
+  {
+    "case_id": "PE_544",
+    "disease_id": "OMIM:621455"
+  },
+  {
+    "case_id": "PE_545",
+    "disease_id": "OMIM:621455"
+  },
+  {
+    "case_id": "PE_546",
+    "disease_id": "OMIM:621456"
+  },
+  {
+    "case_id": "PE_547",
+    "disease_id": "OMIM:621456"
+  },
+  {
+    "case_id": "PE_548",
+    "disease_id": "OMIM:621457"
+  },
+  {
+    "case_id": "PE_549",
+    "disease_id": "OMIM:621460"
+  },
+  {
+    "case_id": "PE_550",
+    "disease_id": "OMIM:621460"
+  },
+  {
+    "case_id": "PE_551",
+    "disease_id": "OMIM:621466"
+  },
+  {
+    "case_id": "PE_552",
+    "disease_id": "OMIM:621466"
+  },
+  {
+    "case_id": "PE_553",
+    "disease_id": "OMIM:621468"
+  },
+  {
+    "case_id": "PE_554",
+    "disease_id": "OMIM:621468"
+  },
+  {
+    "case_id": "PE_555",
+    "disease_id": "OMIM:621469"
+  },
+  {
+    "case_id": "PE_556",
+    "disease_id": "OMIM:621469"
+  },
+  {
+    "case_id": "PE_557",
+    "disease_id": "OMIM:621471"
+  },
+  {
+    "case_id": "PE_558",
+    "disease_id": "OMIM:621471"
+  },
+  {
+    "case_id": "PE_559",
+    "disease_id": "OMIM:621474"
+  },
+  {
+    "case_id": "PE_560",
+    "disease_id": "OMIM:621474"
+  },
+  {
+    "case_id": "PE_561",
+    "disease_id": "OMIM:621475"
+  },
+  {
+    "case_id": "PE_562",
+    "disease_id": "OMIM:621475"
+  },
+  {
+    "case_id": "PE_563",
+    "disease_id": "OMIM:621481"
+  },
+  {
+    "case_id": "PE_564",
+    "disease_id": "OMIM:621481"
+  },
+  {
+    "case_id": "PE_565",
+    "disease_id": "OMIM:621482"
+  },
+  {
+    "case_id": "PE_566",
+    "disease_id": "OMIM:621482"
+  },
+  {
+    "case_id": "PE_567",
+    "disease_id": "OMIM:621485"
+  },
+  {
+    "case_id": "PE_568",
+    "disease_id": "OMIM:621485"
+  },
+  {
+    "case_id": "PE_569",
+    "disease_id": "OMIM:621487"
+  },
+  {
+    "case_id": "PE_570",
+    "disease_id": "OMIM:621488"
+  },
+  {
+    "case_id": "PE_571",
+    "disease_id": "OMIM:621488"
+  },
+  {
+    "case_id": "PE_572",
+    "disease_id": "OMIM:621507"
+  },
+  {
+    "case_id": "PE_573",
+    "disease_id": "OMIM:621507"
+  }
+]

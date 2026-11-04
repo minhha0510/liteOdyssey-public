@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "state": "evaluated_reference_lock",
+  "omim_license": "Licensed OMIM bulk files are not redistributed.",
+  "files": {
+    "genemap2.txt": {
+      "version": "OMIM generated 2026-04-04",
+      "sha256": "1b4b3ff95259077f7f52f8e9ae9c0223bc4527fd24c62e1c94f58f60010acdfd"
+    },
+    "mim2gene.txt": {
+      "version": "OMIM generated 2026-04-04",
+      "sha256": "f46d42426dc3fb15c99727a653482e9a70ae5885d77636a4437120c8dd5b52a1"
+    },
+    "mimTitles.txt": {
+      "version": "OMIM generated 2026-04-04",
+      "sha256": "9856edead47d5c184230ff8d699721ca18860834d63ffc26fcc49670efeffd90"
+    },
+    "morbidmap.txt": {
+      "version": "OMIM generated 2026-04-04",
+      "sha256": "2565ab641932550e0e9fe21e9e4f4eb9572b53276c0cdff635f69f54f107762a"
+    },
+    "phenotype.hpoa": {
+      "version": "HPOA 2026-02-16",
+      "sha256": "5d7aedee5f6218e9952fceba5f883df2cc4a0c1938e55d8d2616c15c517964fb"
+    },
+    "phenotype_mapping.json": {
+      "version": "DeepRare commit 8deacc53042b0511132e355a4cf9d5a6fa2bcf8d",
+      "sha256": "30be945789d0dd4e39b4a579a69fea6129f473ae1aed6d066ec1e6a8241ed121"
+    }
+  },
+  "bundled_reference_data": {
+    "note": "Bundled because ClinGen re-curates continuously: these are the exact snapshots the evaluated runs read, not files that are otherwise unobtainable. Both are public CC0 bulk downloads that any user can re-fetch from ClinGen. Refetching produces a forward-current state and departs from the evaluated state recorded here.",
+    "source": "https://search.clinicalgenome.org/kb/downloads",
+    "license": "CC0",
+    "files": {
+      "runtime/Data/ClinGen_references/ClinGen_gene_disease_validity.csv": {
+        "version": "ClinGen gene-validity curations, FILE CREATED 2026-03-30",
+        "webpage": "https://search.clinicalgenome.org/kb/gene-validity",
+        "bytes": 1064204,
+        "sha256": "f728290053953ca54a3d613418c719878a184a7086b740a10558e6aa1088609f"
+      },
+      "runtime/Data/ClinGen_references/ClinGen_dosage_sensitivity_genes.csv": {
+        "version": "ClinGen dosage-sensitivity curations, FILE CREATED 2026-03-30",
+        "webpage": "https://search.clinicalgenome.org/kb/gene-dosage",
+        "bytes": 320025,
+        "sha256": "e59e83100dd0332cb170eb4376cbb3d7ab49380aafe50c1149dc1a39da501f1c"
+      }
+    }
+  }
+}

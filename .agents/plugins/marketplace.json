@@ -1,0 +1,12 @@
+{
+  "name": "liteodyssey",
+  "interface": {"displayName": "liteOdyssey"},
+  "plugins": [
+    {
+      "name": "liteodyssey",
+      "source": {"source": "local", "path": "./plugins/liteodyssey"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

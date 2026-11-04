@@ -1,0 +1,30 @@
+{
+  "datasets": {
+    "phenopacket_extension_573": {
+      "cases": 573,
+      "input_sha256": "6ff304f600638291697583af76b1bbdf2ac0824f00512d59be251c2568d46318",
+      "inputs": "inputs/phenopacket_extension_573.json",
+      "truth": "assessment/truth/phenopacket_extension_573.json",
+      "truth_sha256": "2bbf1fa3f574e16b6fd1b614b98c80ea86ba850c1174482b641e11f2e6d93b96"
+    },
+    "phenopacket_mapped_150": {
+      "cases": 150,
+      "input_sha256": "843c4617f4b075e7772d919458d30661f0feee15b1e1b520f076d6eb6c90cc26",
+      "inputs": "inputs/phenopacket_mapped_150.json",
+      "truth": "assessment/truth/phenopacket_mapped_150.json",
+      "truth_sha256": "d85e299593c34c07031af554deff06efc5fc81a38d59ab9945d68b3586d1a9ef"
+    },
+    "phenopacket_unmapped_150": {
+      "cases": 150,
+      "input_sha256": "0122a2ce7e7bc5ba9fd4c050d76a8da635df280cff94f6e546bf492a7d04024d",
+      "inputs": "inputs/phenopacket_unmapped_150.json",
+      "truth": "assessment/truth/phenopacket_unmapped_150.json",
+      "truth_sha256": "a0013aaad44d268ff4709b9bc9275cd0b59583777f6ba8c3e0d1b554253bcfd4"
+    }
+  },
+  "licence": "BSD-3-Clause",
+  "source": "Phenopacket Store",
+  "source_release": "Not recorded in the prepared subset metadata; this release pins the derived files by SHA-256",
+  "source_url": "https://github.com/monarch-initiative/phenopacket-store",
+  "transformation": "Preserve HPO-only diagnostic inputs; retain case_id and primary disease_id in assessment truth"
+}

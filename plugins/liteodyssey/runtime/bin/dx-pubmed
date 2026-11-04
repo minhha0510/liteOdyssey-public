@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""
+dx-pubmed: Search PubMed via NCBI E-utilities API.
+
+Command-line PubMed retrieval for family-specific resolution, phenotype
+disambiguation, and evidence gathering. Uses NCBI E-utilities and returns
+structured JSON suitable for shell workflows.
+
+Usage:
+  dx-pubmed search --query "Joubert syndrome TMEM67 liver"
+  dx-pubmed search --query "BRCA2 Fanconi anemia" --max 5 --abstracts
+  dx-pubmed fetch --pmid 34567890 --pmid 12345678
+
+Output: JSON with verified paper metadata from PubMed API.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.cli import write_output, write_error
+
+try:
+    import requests
+except ImportError:
+    write_error("requests library required. Run: pip install requests")
+
+# --- API configuration ---------------------------------------------------------
+
+BASE_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+_api_key = None
+_last_request_time = 0
+
+# --- Local response cache (24h TTL, shared LITEODYSSEY_CACHE_DIR with monarch) --
+
+_CACHE_TTL = timedelta(hours=24)
+
+
+def _pubmed_cache_dir():
+    """Return an operational cache path outside the installed package."""
+    configured = os.environ.get("LITEODYSSEY_CACHE_DIR")
+    if configured:
+        base = Path(configured).expanduser()
+    else:
+        base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "liteodyssey"
+    return base / "pubmed"
+
+
+def _cache_key(endpoint, params):
+    raw = json.dumps([endpoint, params], sort_keys=True, default=str)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _cache_get(key):
+    path = _pubmed_cache_dir() / f"{key}.json"
+    if not path.exists():
+        return None
+    try:
+        blob = json.loads(path.read_text(encoding="utf-8"))
+        cached_at = datetime.fromisoformat(blob.get("_cached_at", "2000-01-01"))
+        if datetime.now() - cached_at > _CACHE_TTL:
+            return None
+        return blob.get("data")
+    except Exception:
+        return None
+
+
+def _cache_set(key, data):
+    """Best-effort write; the cache must never break the tool."""
+    try:
+        path = _pubmed_cache_dir() / f"{key}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps({"_cached_at": datetime.now().isoformat(), "data": data},
+                       ensure_ascii=False),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
+
+
+def _get_api_key():
+    """Read an optional PubMed/NCBI API key from the environment."""
+    global _api_key
+    if _api_key is not None:
+        return _api_key
+
+    # 1. Environment variables
+    for env_var in ("PUBMED_API_KEY", "PUB_MED_API_KEY", "NCBI_API_KEY"):
+        val = os.environ.get(env_var)
+        if val and len(val) > 10:
+            _api_key = val
+            return _api_key
+
+    # Works without a key (lower rate limit).
+    _api_key = ""
+    return _api_key
+
+
+def _rate_limit():
+    """Enforce NCBI rate limits: 10/sec with key, 3/sec without."""
+    global _last_request_time
+    key = _get_api_key()
+    delay = 0.12 if key else 0.35
+    elapsed = time.time() - _last_request_time
+    if elapsed < delay:
+        time.sleep(delay - elapsed)
+    _last_request_time = time.time()
+
+
+def _api_get(endpoint, params, timeout=30):
+    """Make a rate-limited GET request to NCBI E-utilities."""
+    _rate_limit()
+    key = _get_api_key()
+    if key:
+        params["api_key"] = key
+    url = f"{BASE_URL}/{endpoint}"
+    resp = requests.get(url, params=params, timeout=timeout)
+    resp.raise_for_status()
+    return resp
+
+
+def _safe_error_message(exc):
+    """Return an actionable error string without exposing request credentials."""
+    if isinstance(exc, requests.RequestException):
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        if status is not None:
+            return f"NCBI E-utilities request failed (HTTP {status})"
+        return f"NCBI E-utilities request failed ({type(exc).__name__})"
+
+    message = str(exc)
+    key = _get_api_key()
+    if key:
+        message = message.replace(key, "[REDACTED]")
+    return re.sub(r"([?&])api_key=[^&\s]+", r"\1[REDACTED]", message)
+
+
+# --- Core functions ------------------------------------------------------------
+
+def _search_pmids(query, max_results=20, sort="relevance"):
+    """ESearch: query -> list of PMIDs + total count (cached 24h)."""
+    cache_key = _cache_key("esearch", {"query": query, "max_results": max_results, "sort": sort})
+    cached = _cache_get(cache_key)
+    if cached is not None:
+        return cached["idlist"], cached["count"]
+    resp = _api_get("esearch.fcgi", {
+        "db": "pubmed",
+        "term": query,
+        "retmax": max_results,
+        "sort": sort,
+        "retmode": "json",
+    })
+    data = resp.json().get("esearchresult", {})
+    result = (data.get("idlist", []), int(data.get("count", 0)))
+    _cache_set(cache_key, {"idlist": result[0], "count": result[1]})
+    return result
+
+
+def _fetch_summaries(pmids):
+    """ESummary: PMIDs -> paper metadata (cached 24h)."""
+    if not pmids:
+        return []
+    cache_key = _cache_key("esummary", {"pmids": sorted(pmids)})
+    cached = _cache_get(cache_key)
+    if cached is not None:
+        return cached
+    resp = _api_get("esummary.fcgi", {
+        "db": "pubmed",
+        "id": ",".join(pmids),
+        "retmode": "json",
+    })
+    result = resp.json().get("result", {})
+    papers = []
+    for pmid in pmids:
+        rec = result.get(pmid, {})
+        if "error" in rec:
+            continue
+        doi = ""
+        for aid in rec.get("articleids", []):
+            if aid.get("idtype") == "doi":
+                doi = aid.get("value", "")
+                break
+        papers.append({
+            "pmid": pmid,
+            "title": rec.get("title", "").rstrip("."),
+            "authors": [a.get("name", "") for a in rec.get("authors", [])],
+            "journal": rec.get("source", ""),
+            "year": rec.get("pubdate", "")[:4],
+            "pubdate": rec.get("pubdate", ""),
+            "doi": doi,
+        })
+    _cache_set(cache_key, papers)
+    return papers
+
+
+def _fetch_abstracts(pmids):
+    """EFetch: PMIDs -> {pmid: abstract_text} (cached 24h)."""
+    if not pmids:
+        return {}
+    cache_key = _cache_key("efetch", {"pmids": sorted(pmids)})
+    cached = _cache_get(cache_key)
+    if cached is not None:
+        return cached
+    resp = _api_get("efetch.fcgi", {
+        "db": "pubmed",
+        "id": ",".join(pmids),
+        "rettype": "xml",
+        "retmode": "xml",
+    }, timeout=60)
+    root = ET.fromstring(resp.content)
+    abstracts = {}
+    for record in root:
+        pmid_node = None
+        for path in ("./MedlineCitation/PMID", "./BookDocument/PMID", ".//PMID"):
+            pmid_node = record.find(path)
+            if pmid_node is not None:
+                break
+        if pmid_node is None or not pmid_node.text:
+            continue
+
+        parts = []
+        for node in record.findall(".//Abstract/AbstractText"):
+            text = " ".join("".join(node.itertext()).split())
+            if not text:
+                continue
+            label = node.attrib.get("Label", "").strip()
+            if label and not text.lower().startswith(label.lower()):
+                text = f"{label}: {text}"
+            parts.append(text)
+
+        abstract = " ".join(parts)
+        abstract = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', abstract)
+        abstracts[pmid_node.text.strip()] = abstract
+    _cache_set(cache_key, abstracts)
+    return abstracts
+
+
+# --- Commands ------------------------------------------------------------------
+
+def cmd_search(args):
+    """Search PubMed by query and return paper metadata."""
+    try:
+        pmids, total = _search_pmids(args.query, max_results=args.max)
+        papers = _fetch_summaries(pmids)
+
+        if args.abstracts and papers:
+            abs_map = _fetch_abstracts([p["pmid"] for p in papers])
+            for p in papers:
+                p["abstract"] = abs_map.get(p["pmid"], "")
+
+        write_output({
+            "query": args.query,
+            "total_found": total,
+            "returned": len(papers),
+            "papers": papers,
+        })
+    except Exception as e:
+        write_error(f"search failed: {_safe_error_message(e)}")
+
+
+def cmd_fetch(args):
+    """Fetch metadata and abstracts for specific PMIDs."""
+    pmids = args.pmid
+    try:
+        papers = _fetch_summaries(pmids)
+        abs_map = _fetch_abstracts(pmids)
+        for p in papers:
+            p["abstract"] = abs_map.get(p["pmid"], "")
+
+        write_output({
+            "pmids_requested": pmids,
+            "returned": len(papers),
+            "papers": papers,
+        })
+    except Exception as e:
+        write_error(f"fetch failed: {_safe_error_message(e)}")
+
+
+# --- CLI -----------------------------------------------------------------------
+
+def main():
+    parser = argparse.ArgumentParser(description="Search PubMed via NCBI E-utilities")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    s = sub.add_parser("search", help="Search PubMed by query")
+    s.add_argument("--query", "-q", required=True, help="PubMed search query")
+    s.add_argument("--max", "-m", type=int, default=10, help="Max results (default 10)")
+    s.add_argument("--abstracts", "-a", action="store_true", help="Include abstracts")
+
+    f = sub.add_parser("fetch", help="Fetch metadata + abstract by PMID(s)")
+    f.add_argument("--pmid", required=True, action="append", help="PMID (repeatable)")
+
+    args = parser.parse_args()
+    dispatch = {
+        "search": cmd_search,
+        "fetch": cmd_fetch,
+    }
+
+    try:
+        dispatch[args.command](args)
+    except Exception as e:
+        write_error(f"{args.command} failed: {_safe_error_message(e)}")
+
+
+if __name__ == "__main__":
+    main()

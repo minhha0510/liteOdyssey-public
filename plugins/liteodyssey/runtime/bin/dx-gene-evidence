@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""
+dx-gene-evidence: gene-level constraint evidence, with optional OMIM enrichment.
+
+Usage:
+  dx-gene-evidence --genes "MECP2,CDKL5,SCN1A"
+  dx-gene-evidence --genes "BRCA1"
+
+Output: JSON keyed by gene symbol. Constraint fields are pli, loeuf, oe_lof, and
+oe_mis, plus the derived flags lof_intolerant (pli >= 0.9) and loeuf_constrained
+(loeuf <= 0.35). When an OMIM API key is present in the environment, each gene also
+carries omim_diseases and inheritance_patterns.
+
+Constraint is read from a local gnomAD constraint table when one is available, and
+otherwise from the live gnomAD GraphQL endpoint. Set GNOMAD_CONSTRAINT_FILE to pin a
+specific table. A gene with no constraint record returns constraint_error rather than
+silently omitting the field.
+
+Network lookups are bounded by a total wall-clock budget, 30 seconds by default and
+settable with --timeout, so a stalled endpoint cannot hold a worker run. The bound is
+inside the tool and does not depend on a shell `timeout` wrapper, which is not present
+on every host.
+
+The OMIM enrichment is optional and reads OMIM_API_KEY from the environment only; no
+credential file is read. Without a key the tool still returns constraint evidence and
+records omim_note. This enrichment calls the OMIM web API, which is a different
+credential from the local OMIM tables used by dx-omim.
+
+Constraint describes a property of the gene, not evidence about this patient. See
+policy/tool-selection-guide.md for how it is scoped in this package.
+"""
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.cli import write_output, write_error
+
+
+def _cache_dir(configured: str = None):
+    """Return an operational cache path outside the installed package."""
+    if configured:
+        return Path(configured).expanduser()
+    override = os.environ.get("LITEODYSSEY_CACHE_DIR")
+    if override:
+        return Path(override).expanduser()
+    base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "liteodyssey"
+    return base
+
+
+def _omim_api_key():
+    """Read the optional OMIM key from the environment. No credential file is read."""
+    from src.api.omim_client import sanitize_omim_api_key
+
+    raw = os.environ.get("OMIM_API_KEY")
+    if not raw:
+        return None
+    key = sanitize_omim_api_key(raw)
+    if not key or "YOUR_" in key.upper():
+        return None
+    return key
+
+
+def _request_budget(total_seconds: int, attempts: int = 3):
+    """Split a total wall-clock budget into a per-request timeout.
+
+    The base client retries `attempts` times with 1s and 2s backoff between them, so
+    an unbounded per-request timeout lets one stalled endpoint hold a worker for far
+    longer than the caller asked for. Sizing the per-request timeout against the total
+    keeps the worst case at roughly the budget.
+    """
+    backoff = sum(2 ** i for i in range(attempts - 1))
+    return max(2, (total_seconds - backoff) // attempts), attempts
+
+
+def get_gene_evidence(gene_symbols: list, cache_dir: str = None, timeout: int = 30) -> dict:
+    """Gather constraint evidence, plus OMIM disease evidence when a key is present."""
+    from src.api.gnomad_client import GnomADClient
+
+    base = _cache_dir(cache_dir)
+    per_request, attempts = _request_budget(timeout)
+    gnomad = GnomADClient(
+        cache_dir=str(base / "gnomad"),
+        timeout_sec=per_request,
+        max_retries=attempts,
+    )
+
+    omim = None
+    key = _omim_api_key()
+    if key:
+        from src.api.omim_client import OMIMClient
+
+        omim = OMIMClient(
+            api_key=key,
+            cache_dir=str(base / "omim"),
+            timeout_sec=per_request,
+            max_retries=attempts,
+        )
+
+    results = {}
+    for gene in gene_symbols:
+        evidence = {"gene": gene}
+
+        try:
+            constraint = gnomad.get_gene_constraints(gene)
+            if constraint:
+                evidence["pli"] = constraint.get("pli")
+                evidence["loeuf"] = constraint.get("loeuf")
+                evidence["oe_lof"] = constraint.get("oe_lof")
+                evidence["oe_mis"] = constraint.get("oe_mis")
+                evidence["lof_intolerant"] = (constraint.get("pli") or 0) >= 0.9
+                evidence["loeuf_constrained"] = (constraint.get("loeuf") or 1.0) <= 0.35
+            else:
+                evidence["constraint_error"] = "No constraint record found for this symbol"
+        except Exception as exc:
+            evidence["constraint_error"] = str(exc)
+
+        if omim:
+            try:
+                diseases = omim.get_gene_diseases(gene)
+                evidence["omim_diseases"] = diseases
+                evidence["is_disease_gene"] = len(diseases) > 0
+                evidence["inheritance_patterns"] = omim.get_inheritance_pattern(gene)
+            except Exception as exc:
+                evidence["omim_error"] = str(exc)
+        else:
+            evidence["omim_note"] = "OMIM_API_KEY not set; constraint evidence only"
+
+        results[gene] = evidence
+
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Gene constraint evidence, with optional OMIM disease enrichment",
+        epilog='Example: dx-gene-evidence --genes "MECP2,CDKL5,SCN1A"',
+    )
+    parser.add_argument("--genes", "-g", required=True,
+                        help="Comma-separated gene symbols")
+    parser.add_argument("--cache-dir", default=None,
+                        help="Cache directory (default: LITEODYSSEY_CACHE_DIR, "
+                             "else the platform user cache; never inside the package)")
+    parser.add_argument("--timeout", type=int, default=30,
+                        help="Total wall-clock budget in seconds for network lookups "
+                             "(default: 30). Bounds the live path so a stalled endpoint "
+                             "cannot hold a worker run.")
+
+    args = parser.parse_args()
+
+    gene_list = [g.strip() for g in args.genes.split(",") if g.strip()]
+    if not gene_list:
+        write_error("No genes provided")
+
+    try:
+        results = get_gene_evidence(gene_list, cache_dir=args.cache_dir, timeout=args.timeout)
+    except Exception as exc:
+        write_error(f"Gene evidence lookup failed: {exc}")
+
+    write_output(results)
+
+
+if __name__ == "__main__":
+    main()

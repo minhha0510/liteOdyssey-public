@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "liteodyssey",
+  "version": "0.1.0",
+  "description": "Rare-disease reasoning using a readable policy and five phenotype evidence tools.",
+  "author": {"name": "Minh-Ha Nguyen"},
+  "license": "LicenseRef-liteOdyssey-Academic-Research",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "liteOdyssey",
+        "shortDescription": "Rare-disease research tools",
+        "defaultPrompt": "Use liteOdyssey to review the phenotypes in this case."
+      }
+    }
+  }
+}

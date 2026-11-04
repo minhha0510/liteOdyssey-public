@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""
+dx-monarch: Query Monarch Initiative for phenotype-gene-disease associations.
+
+Subcommands:
+  pheno2gene   Find candidate genes matching HPO phenotype profile
+  gene2disease Get diseases associated with a gene
+  search-hpo   Search for HPO terms by name
+
+Usage:
+  dx-monarch pheno2gene --hpo "HP:0001250,HP:0000252,HP:0001263" --top 20
+  dx-monarch gene2disease --gene "HGNC:6990"
+  dx-monarch search-hpo --query "seizures"
+"""
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.cli import write_output, write_error
+
+
+def _monarch_cache_dir():
+    """Return an operational cache path outside the installed package."""
+    configured = os.environ.get("LITEODYSSEY_CACHE_DIR")
+    if configured:
+        base = Path(configured).expanduser()
+    else:
+        base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "liteodyssey"
+    return base / "monarch"
+
+
+def _monarch_client():
+    from src.api.monarch_client import MonarchClient
+    return MonarchClient(cache_dir=str(_monarch_cache_dir()))
+
+
+def cmd_pheno2gene(args):
+    client = _monarch_client()
+
+    hpo_ids = [h.strip() for h in args.hpo.split(",") if h.strip()]
+    if not hpo_ids:
+        write_error("No HPO terms provided")
+
+    timeout_seconds = None if args.timeout_seconds <= 0 else args.timeout_seconds
+    candidates, diagnostics = client.phenotype_to_genes(
+        hpo_ids,
+        per_term_limit=args.limit,
+        max_seconds=timeout_seconds,
+        return_diagnostics=True,
+    )
+
+    top = candidates[:args.top] if args.top else candidates
+
+    output = {
+        "query_hpo": hpo_ids,
+        "total_candidates": len(candidates),
+        "showing": len(top),
+        "candidates": top,
+        "diagnostics": diagnostics,
+    }
+    if diagnostics.get("timed_out"):
+        output["partial_results"] = True
+
+    write_output(output)
+
+
+def cmd_gene2disease(args):
+    client = _monarch_client()
+
+    diseases = client.gene_to_diseases(args.gene, limit=args.limit)
+    phenotypes = client.gene_to_phenotypes(args.gene, limit=args.limit)
+
+    write_output({
+        "gene_id": args.gene,
+        "diseases": diseases,
+        "phenotypes": phenotypes[:20],
+    })
+
+
+def cmd_search_hpo(args):
+    client = _monarch_client()
+
+    results = client.search_hpo(args.query, limit=args.limit)
+    write_output({
+        "query": args.query,
+        "results": results,
+    })
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Query Monarch Initiative knowledge graph")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    # pheno2gene
+    p2g = sub.add_parser("pheno2gene", help="Find genes matching HPO phenotype profile")
+    p2g.add_argument("--hpo", required=True, help="Comma-separated HPO IDs (e.g., HP:0001250,HP:0000252)")
+    p2g.add_argument("--top", type=int, default=20, help="Return top N candidates (default: 20)")
+    p2g.add_argument("--limit", type=int, default=500, help="Per-term query limit (default: 500)")
+    p2g.add_argument(
+        "--timeout-seconds",
+        type=float,
+        default=300,
+        help="Wall-clock budget across HPO terms; <=0 disables (default: 300)",
+    )
+
+    # gene2disease
+    g2d = sub.add_parser("gene2disease", help="Get diseases for a gene")
+    g2d.add_argument("--gene", required=True, help="Gene ID (HGNC:NNN or symbol)")
+    g2d.add_argument("--limit", type=int, default=100, help="Max results")
+
+    # search-hpo
+    shpo = sub.add_parser("search-hpo", help="Search HPO terms by name")
+    shpo.add_argument("--query", "-q", required=True, help="Search query")
+    shpo.add_argument("--limit", type=int, default=20, help="Max results")
+
+    args = parser.parse_args()
+
+    dispatch = {
+        "pheno2gene": cmd_pheno2gene,
+        "gene2disease": cmd_gene2disease,
+        "search-hpo": cmd_search_hpo,
+    }
+
+    try:
+        dispatch[args.command](args)
+    except Exception as e:
+        write_error(f"{args.command} failed: {e}")
+
+
+if __name__ == "__main__":
+    main()

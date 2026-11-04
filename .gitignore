@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+runtime/OMIMs/
+runtime/API_KEYS/
+runtime/Data/cache/
+*.gene_constraint_index.json
+reference-data/
+outputs/
+local-runs/

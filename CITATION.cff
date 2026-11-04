@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use liteOdyssey, please cite the paper below and the original evidence and benchmark sources you use."
+title: "liteOdyssey phenotype-first research tools"
+type: software
+version: "0.1.0"
+authors:
+  - family-names: Nguyen
+    given-names: Minh-Ha
+preferred-citation:
+  type: article
+  title: "Teaching agentic AI to generalize expert diagnostic reasoning in rare diseases"
+  authors:
+    - family-names: Nguyen
+      given-names: Minh-Ha
+    - family-names: Gray
+      given-names: Erica T.
+    - family-names: Schuler
+      given-names: Bryce A.
+    - family-names: Byram
+      given-names: Kevin W.
+    - family-names: Yang
+      given-names: Chih-Ting
+    - family-names: Ma
+      given-names: Fan
+    - family-names: Xu
+      given-names: Hua
+    - family-names: Su
+      given-names: Wu-Chen
+    - family-names: Yan
+      given-names: Chao
+    - family-names: Wei
+      given-names: Wei-Qi
+    - family-names: Wright
+      given-names: Adam
+    - family-names: Bastarache
+      given-names: Lisa
+    - family-names: Peterson
+      given-names: Josh F.
+    - family-names: Li
+      given-names: Lingyao
+    - family-names: Ma
+      given-names: Siyuan
+    - name: Undiagnosed Diseases Network
+    - family-names: Hamid
+      given-names: Rizwan
+    - family-names: Cassini
+      given-names: Thomas A.
+    - family-names: Shyr
+      given-names: Cathy
+  journal: "arXiv preprint arXiv:2606.16149"
+  year: 2026
+  doi: 10.48550/arXiv.2606.16149
+  url: https://arxiv.org/abs/2606.16149

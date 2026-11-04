@@ -1,0 +1,11 @@
+{
+  "name": "liteodyssey",
+  "version": "0.1.0",
+  "description": "Rare-disease reasoning using a readable policy and five phenotype evidence tools.",
+  "skills": "./skills",
+  "interface": {
+    "displayName": "liteOdyssey",
+    "shortDescription": "Rare-disease research tools",
+    "defaultPrompt": "Use liteOdyssey to review the phenotypes in this case."
+  }
+}
