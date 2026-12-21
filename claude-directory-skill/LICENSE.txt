@@ -1,0 +1,58 @@
+liteOdyssey Academic Research Licence
+Version 1.0, 2026-11-04
+Copyright (c) 2026 liteOdyssey contributors.
+
+1. Scope
+These terms cover the original liteOdyssey software, reasoning-policy
+text, documentation, and synthetic examples distributed with this licence.
+Third-party software, datasets, annotations, and services are excluded and retain
+their own licences and access terms. Nothing here restricts rights granted
+directly by an upstream rights holder.
+
+2. Academic research permission
+Subject to these terms, the copyright holders grant a worldwide, nonexclusive,
+royalty-free permission to read, download, run, copy, modify, and redistribute the
+covered work solely for noncommercial academic research, teaching, reproducibility
+studies, and evaluation by individuals acting in those capacities or by nonprofit
+academic and research institutions.
+
+Noncommercial academic research means work undertaken to advance or teach
+knowledge, with no commercial product, commercial service, commercial licensing,
+or fee-for-service activity as its purpose. A university affiliation alone does
+not make a commercial activity eligible. Industry-sponsored work that supports
+product development or provides a commercial deliverable requires a separate
+agreement.
+
+3. Commercial permission
+Commercial use is not granted by this licence. Prior written permission
+from the authorized rights holder is required to sell or commercially
+license the covered work; incorporate, bundle, or distribute it or a derivative
+in a commercial product; operate it as a paid or commercially supported service;
+use it in a business's commercial operations; or perform paid services or contract
+research for a commercial purpose with it. The same restriction applies to
+commercial use of modifications and derivatives of the covered work.
+
+For commercial licensing enquiries, contact `ha.m.nguyen@vanderbilt.edu`.
+
+4. Conditions of permitted sharing
+Permitted recipients must retain this licence and all applicable attribution and
+copyright notices, identify their modifications, and distribute covered copies
+and derivatives under the same academic research restrictions. They must not
+grant commercial rights to the covered work. Third-party notices and licences
+must be preserved separately.
+
+5. Reserved rights
+All rights not expressly granted remain reserved. These terms do
+not grant patent, trademark, clinical-deployment, endorsement, or third-party data
+rights. They do not limit rights that applicable law grants independently.
+
+6. Research purpose
+The covered work is intended for research, teaching, and evaluation. Its outputs
+require qualified interpretation and are not a substitute for professional
+clinical judgment or evidence required for patient-care decisions.
+
+7. Warranty and liability
+To the extent permitted by applicable law, the covered work is provided
+"AS IS", without warranties, including merchantability, fitness for a particular
+purpose, accuracy, and noninfringement. To the same extent, its rights holders and
+contributors are not liable for claims or damages arising from its use.
