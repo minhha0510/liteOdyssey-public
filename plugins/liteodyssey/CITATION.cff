@@ -1,11 +1,23 @@
 cff-version: 1.2.0
 message: "If you use liteOdyssey, please cite the paper below and the original evidence and benchmark sources you use."
-title: "liteOdyssey phenotype-first research tools"
+title: "liteOdyssey: AI agent and phenotype-first research tools for rare disease diagnosis"
 type: software
-version: "0.1.0"
+version: "0.1.1"
+url: "https://liteodyssey.org/"
+repository-code: "https://github.com/minhha0510/liteOdyssey-public"
+keywords:
+  - rare-disease
+  - clinical-genetics
+  - hpo
+  - phenopackets
+  - ai-agent
+  - claude-code
+  - codex-plugin
 authors:
   - family-names: Nguyen
     given-names: Minh-Ha
+    orcid: "https://orcid.org/0000-0002-6186-975X"
+    affiliation: "Vanderbilt University"
 preferred-citation:
   type: article
   title: "Teaching agentic AI to generalize expert diagnostic reasoning in rare diseases"
