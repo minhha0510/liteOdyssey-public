@@ -1,7 +1,7 @@
 {
   "name": "liteodyssey",
   "version": "0.1.0",
-  "description": "Rare-disease reasoning using a readable policy and five phenotype evidence tools.",
+  "description": "AI agent for rare disease diagnosis using HPO phenotypes, a readable clinical reasoning policy, and five genetics evidence tools.",
   "author": {"name": "Minh-Ha Nguyen"},
   "license": "LicenseRef-liteOdyssey-Academic-Research"
 }

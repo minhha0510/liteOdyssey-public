@@ -1,12 +1,12 @@
 {
   "name": "liteodyssey",
-  "description": "Rare-disease reasoning policy and phenotype evidence tools.",
+  "description": "AI agent for rare disease diagnosis using HPO phenotypes, a readable clinical reasoning policy, and five genetics evidence tools.",
   "owner": {"name": "Minh-Ha Nguyen"},
   "plugins": [
     {
       "name": "liteodyssey",
       "source": "./plugins/liteodyssey",
-      "description": "Rare-disease reasoning policy and phenotype evidence tools.",
+      "description": "AI agent for rare disease diagnosis using HPO phenotypes, a readable clinical reasoning policy, and five genetics evidence tools.",
       "version": "0.1.0"
     }
   ]

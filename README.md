@@ -1,7 +1,22 @@
 # liteOdyssey
 
-A natural-language policy for rare-disease investigation, with five phenotype
-evidence tools. Install it in Codex or Claude Code, then ask it to review a case.
+An open-source **AI agent for rare disease diagnosis** packaged as a **Claude Code plugin** and **Codex plugin**. It pairs a readable natural-language clinical reasoning policy with five Human Phenotype Ontology (HPO) and genetics evidence tools (`dx-monarch`, `dx-omim`, `dx-clingen`, `dx-gene-evidence`, `dx-pubmed`). Install it in Codex or Claude Code, then ask it to review a case.
+
+- **Project page & demo walkthrough:** [liteodyssey.org](https://liteodyssey.org)
+- **Plain-language overview:** [An AI agent for rare disease diagnosis you can inspect](https://mh-nguyen.cv/writing/ai-agent-rare-disease-diagnosis-liteodyssey/)
+- **Preprint:** [Teaching agentic AI to generalize expert diagnostic reasoning in rare diseases (arXiv:2606.16149)](https://arxiv.org/abs/2606.16149)
+- **Companion meta-analysis:** [Diagnostic accuracy of large language models for rare diseases (*npj Digital Medicine*, 2026)](https://doi.org/10.1038/s41746-026-03109-z)
+
+## Benchmark summary
+
+Across **1,243 public rare-disease cases spanning 722 diseases** (including **1,193 held-out cases across 679 unseen diseases**), the frozen liteOdyssey policy ranked the correct diagnosis first in **59.3%** of cases versus **26.5%** for the same model alone (GPT-5.4 backbone), and improved every evaluated closed- and open-weight model family without weight updates:
+
+| Evaluation cohort | Underlying model alone (R@1) | With liteOdyssey (R@1) |
+|---|---|---|
+| All public benchmarks (1,243 cases, 722 diseases) | 26.5% | **59.3%** |
+| LIRICAL benchmark | 35.1% | **58.6%** |
+| Phenopacket Store | 22.9% | **59.6%** |
+| Undiagnosed Diseases Network (515 patients) | 16.7% | **20.4%** |
 
 ## Install
 
