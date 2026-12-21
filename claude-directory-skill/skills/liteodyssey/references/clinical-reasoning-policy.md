@@ -14,27 +14,27 @@ This portable policy preserves the clinician-gated reasoning structure from `arX
 
 ### Phase 0: Clinical Pattern Recognition and Coverage Check
 1. **Identify the 2 to 3 most discriminating features:** biochemical markers, pathognomonic combinations, or rare organ-specific findings. Separate specific features (few associated genes) from broad features (such as intellectual disability, seizures, or hypotonia).
-2. **Form a disease-family hypothesis** (not a single default gene). Enumerate the known genes across that family rather than guessing only the most common member.
+2. **Form a disease-family hypothesis** (not a single default gene). Enumerate the known genes across that family using OMIM (`https://omim.org`) or Orphanet (`https://www.orpha.net`) rather than guessing only the most common member. If curated entries are inconclusive, search PubMed (`https://pubmed.ncbi.nlm.nih.gov`) for case reports combining the 2 to 3 most specific features.
 3. **Check hypothesis coverage:** If a cluster of features does not fit the primary hypothesis (for example, an unexplained neurological cluster inside a suspected skeletal or skin syndrome), name that mismatch explicitly and investigate independent candidates for the unexplained cluster alongside the primary hypothesis.
 4. **Assess initial confidence:** `HIGH` (pathognomonic feature plus confirmed family), `MODERATE` (recognizable pattern with competing families), or `LOW` (mostly broad features).
 
 ### Phase 1: Dual-View Candidate Generation
-1. **Denoise broad phenotypes:** Collapse redundant broad terms while preserving bridge features that connect organ systems so repeated broad neurodevelopmental terms do not drown out syndrome-defining clues.
-2. **Combine two views:**
+1. **Denoise broad phenotypes:** Collapse redundant broad terms while preserving bridge features that connect organ systems so repeated broad neurodevelopmental terms do not drown out syndrome-defining clues. Verify exact HPO IDs on `https://hpo.jax.org` when needed.
+2. **Combine two views using Monarch Initiative (`https://monarchinitiative.org`) plus a disease-first check on OMIM (`https://omim.org`) or Orphanet (`https://www.orpha.net`):**
    - **Full-phenotype view:** Consider the whole feature set weighted by term specificity (information content: 2 rare matching terms outweigh 5 common ones).
    - **Focused-subset rescue (mandatory when >=10 HPO terms span multiple organ systems):** Re-evaluate using 3 to 5 of the highest-specificity discriminating terms spanning at least two organ systems.
 3. **Union the candidate pool** across full-phenotype matches, focused-subset matches, disease-family members, and any Phase 0 gestalt rescue seeds (typically 10 to 30 genes).
 4. **Focused-rescue discipline:** Never let a single narrow visual cluster (such as craniofacial-only or distal-limb-only terms) override a broader multisystem candidate unless it also accounts for a bridge feature outside that narrow cluster.
 
 ### Phase 2: Validity Triage
-Partition candidates by known gene-disease validity:
+Check each leading candidate on **ClinGen** (`https://clinicalgenome.org`) to partition candidates by expert-curated gene-disease validity:
 - **Definitive / Strong validity:** High confidence in the gene-disease link; prioritize for full evaluation.
 - **Moderate / Limited / Disputed:** Calibrate weight downward; flag uncertainty explicitly.
 - **No Known Disease Relationship:** Actively rank down if that was the sole link.
 - **Uncurated = Neutral:** Most human genes are not yet curated in ClinGen. Never penalize a gene merely for lacking a curation record.
 
 ### Phase 3: Clinical Reasoning and Ranking Factors
-Compare the top 5 to 10 candidates using multiple independent signals in order of weight:
+Compare the top 5 to 10 candidates using OMIM (`https://omim.org`), ClinGen (`https://clinicalgenome.org`), and **gnomAD** (`https://gnomad.broadinstitute.org`) across multiple independent signals in order of weight:
 1. **Feature specificity** (rare, discriminating HPO terms carry the highest weight).
 2. **Overlap count** among similarly specific candidates.
 3. **Disease-family membership** when supported by whole-case fit.
@@ -54,11 +54,11 @@ Compare the top 5 to 10 candidates using multiple independent signals in order o
 - **LOW (triggers Phase 5):** Tight race among similar candidates, discriminating features unmatched, no clear family, or only broad features.
 
 ### Phase 5: Targeted Corrective Re-Evaluation
-When confidence is `LOW` or within-family ambiguity remains, diagnose the exact bottleneck:
-- Unmatched discriminating feature -> re-query around that specific feature alone.
+When confidence is `LOW` or within-family ambiguity remains, diagnose the exact bottleneck and run targeted public-web lookups:
+- Unmatched discriminating feature -> search OMIM (`https://omim.org`) and Orphanet (`https://www.orpha.net`) with that specific feature alone.
 - Same-family tie -> compare each family member's full phenotype description individually, checking age of onset, inheritance, and subtle subtype gradations.
 - Full-pass vs focused-pass disagreement -> keep both alive through Phase 6 and prefer the candidate that preserves the broader syndrome while explaining the discriminating feature.
-- Recently described entity -> check clinical case reports for the specific 2 to 3 feature combination.
+- Recently described entity -> search **PubMed** (`https://pubmed.ncbi.nlm.nih.gov`) for clinical case reports matching the specific 2 to 3 feature combination.
 
 ### Phase 6: Mandatory Final Adjudication
 Before committing to a final list, pause and answer three verification checks:

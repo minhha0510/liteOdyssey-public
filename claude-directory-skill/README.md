@@ -17,7 +17,11 @@ In the full local runtime (pairing this reasoning policy with five dedicated gen
 
 ## Fuller Local 5-Tool Experience & Links
 
-For faster IC-weighted phenotype ranking, bundled ClinGen dosage/validity snapshots, full OMIM disease-series enumeration, and reproducible benchmark scripts, use the complete open-source repository:
+For faster IC-weighted phenotype ranking, bundled ClinGen dosage/validity snapshots, full OMIM disease-series enumeration, and reproducible benchmark scripts, install the full local Claude Code plugin directly from GitHub:
+
+```text
+/plugin install liteodyssey --marketplace minhha0510/liteOdyssey-public
+```
 
 - **Full open-source repository (Claude Code & Codex plugin + 5 local tools):** https://github.com/minhha0510/liteOdyssey-public
 - **Live workbench and demo trace:** https://liteodyssey.org/
