@@ -1,6 +1,6 @@
 ---
 name: liteodyssey
-description: Investigate rare-disease differentials from clinical phenotypes and HPO terms using the clinician-gated liteOdyssey 8-phase reasoning policy and open public genetics databases. Use when evaluating rare genetic disease candidates, comparing OMIM disease-family subtypes, or structuring phenotype-to-gene differentials.
+description: Investigate rare-disease differentials from clinical phenotypes and HPO terms using the clinician-gated liteOdyssey 8-phase reasoning policy. Use when evaluating rare genetic disease candidates, comparing OMIM disease-family subtypes, or structuring phenotype-to-gene differentials.
 ---
 
 # liteOdyssey: Rare-Disease Diagnostic Reasoning
@@ -9,25 +9,19 @@ Apply the clinician-gated **liteOdyssey** 8-phase reasoning policy to produce a 
 
 Before ranking candidates, read the complete [clinical reasoning policy](references/clinical-reasoning-policy.md). It owns the clinical procedure, ranking tiers, safeguards, and adjudication rules.
 
-## Public Genetics Databases to Consult
+## Evidence Grounding and Data Handling
 
-When working through a case in Claude (using web search, web fetch, or connected MCP tools), verify candidates against open public biomedical databases rather than relying on memory alone:
+This skill is a self-contained reasoning framework and does not send user data to external services.
 
-- **Monarch Initiative (`https://monarchinitiative.org`) & Human Phenotype Ontology (`https://hpo.jax.org`)**: map observed HPO terms to candidate genes and diseases, weighting rare specific terms above common ones.
-- **OMIM (`https://omim.org`) & Orphanet (`https://www.orpha.net`)**: verify disease-family membership (phenotypic series), compare sibling disorders against the full phenotype, and confirm phenotype MIM IDs and inheritance patterns.
-- **ClinGen (`https://clinicalgenome.org`)**: check expert-curated gene-disease validity (Definitive, Strong, Moderate, Limited, Disputed, No Known Disease Relationship) and dosage sensitivity. Treat uncurated genes as neutral, never negative.
-- **gnomAD (`https://gnomad.broadinstitute.org`)**: check population gene constraint (pLI and LOEUF) as a tiebreaker alongside ClinGen validity.
-- **PubMed / NCBI (`https://pubmed.ncbi.nlm.nih.gov`)**: search targeted case reports for unusual 2-to-3 feature combinations, recently described syndromes not yet curated in Monarch/OMIM, or within-family ties.
-
-Always report transparently which databases were consulted and which could not be reached.
-
-## Want the Fuller Local 5-Tool Experience?
-
-This directory skill ships the portable reasoning policy so any Claude user can run the workflow immediately with public databases. For the full local experience — including IC-weighted offline/cached Monarch lookups, bundled ClinGen curations, fast OMIM disease-series enumeration, gnomAD constraint queries, PubMed abstract search, and reproducible Phenopacket benchmarks (`59.3%` vs `26.5%` top-1 recall across 1,243 public cases) — install the complete open-source repository:
-
-- **Full repository (Claude Code & Codex plugin + 5 local genetics tools):** https://github.com/minhha0510/liteOdyssey-public
-- **Live workbench & recorded diagnostic trace:** https://liteodyssey.org/
-- **Preprint (`arXiv:2606.16149`):** https://arxiv.org/abs/2606.16149
+- Reason from the phenotypes, HPO terms, variant annotations, and database excerpts supplied in the conversation, alongside any read-only biomedical reference tools the user already has enabled in their session.
+- If the user has search or genetics tools enabled and asks to verify a candidate, query only de-identified HPO terms, gene symbols, or disease names; never include patient identifiers or protected health information.
+- Structure evidence around five standard clinical genetics reference dimensions:
+  - **HPO / Monarch specificity:** weight rare, discriminating HPO phenotypes above common broad terms.
+  - **OMIM & Orphanet disease families:** enumerate sibling disorders within the relevant phenotypic series and confirm phenotype MIM IDs and inheritance patterns when known.
+  - **ClinGen gene-disease validity:** distinguish Definitive/Strong curations from Moderate, Limited, Disputed, or No Known Disease Relationship; treat uncurated genes as neutral, never negative.
+  - **gnomAD gene constraint:** use pLI and LOEUF as secondary tiebreakers alongside validity, accounting for loss-of-function versus gain-of-function mechanisms.
+  - **Clinical literature:** consider published case reports for unusual 2-to-3 feature combinations, recently described syndromes, or within-family ties.
+- Always state transparently which facts were verified from user-provided data or enabled session tools versus recalled from general medical knowledge, and flag uncertain IDs or unverified details explicitly.
 
 ## Core Principles
 
@@ -43,8 +37,8 @@ For every case investigation, return:
 - **Confidence level** (`HIGH`, `MODERATE`, or `LOW`, following Phase 4 rules)
 - **Structured #1 vs #2 adjudication** explaining what specific clinical evidence separates the top two candidates
 - **Unexplained features and missing information** that would meaningfully change the differential
-- **Evidence boundaries** noting which public databases were consulted versus unavailable
+- **Evidence boundaries** noting which findings came from provided case inputs or enabled tools versus general clinical knowledge
 
 ## Research Scope
 
-Treat all outputs as research decision support requiring qualified clinical genetics review, never as medical advice or a standalone clinical diagnosis. For benchmark evaluations, use only the assigned case inputs and keep assessment files or prior answers strictly outside the diagnostic context.
+Based on the liteOdyssey clinical reasoning framework (`arXiv:2606.16149`). Treat all outputs as research decision support requiring qualified clinical genetics review, never as medical advice or a standalone clinical diagnosis. For benchmark evaluations, use only the assigned case inputs and keep assessment files or prior answers strictly outside the diagnostic context.

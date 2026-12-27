@@ -1,6 +1,6 @@
 {
   "name": "liteodyssey",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Clinician-gated 8-phase reasoning skill for rare-disease differential diagnosis from HPO phenotypes, based on liteOdyssey (arXiv:2606.16149).",
   "author": {
     "name": "Minh-Ha Nguyen",
